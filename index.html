@@ -18,8 +18,10 @@
 <script defer src="history.js?v=2"></script>
 <link rel="stylesheet" href="team.css?v=1">
 <script defer src="team.js?v=2"></script>
-<link rel="stylesheet" href="cohort.css?v=1">
-<script defer src="cohort.js?v=1"></script>
+<link rel="stylesheet" href="cohort.css?v=2">
+<script defer src="cohort.js?v=2"></script>
+<link rel="stylesheet" href="evidence.css?v=1">
+<script defer src="evidence.js?v=1"></script>
 </head>
 <body>
 <header class="shell">
@@ -48,7 +50,7 @@
       </div>
     </div>
     <div id="run">
-      <div class="sf-row"><div class="micro"><i></i> DEEPSEEK FLASH　/　十万身份实验</div><button id="sf-refresh">刷新 ↻</button></div>
+      <div class="sf-row"><div class="micro"><i></i> DEEPSEEK FLASH　/　十万身份实验</div><a href="#ev-log" class="ev-download">追踪决策 ↓</a><button hidden id="sf-refresh">刷新 ↻</button></div>
       <div class="sf-progress"><span id="sf-status" role="status">读取进度</span><strong id="sf-requests"></strong></div>
       <div class="sf-track"><b id="sf-fill"></b></div>
       <div class="sf-counts">
@@ -61,17 +63,68 @@
           <div class="sf-row"><strong>十万身份分布</strong><small>400 × 250</small></div>
           <canvas id="sf-grid" width="400" height="250" tabindex="0" aria-label="每格一名智能体，点选或使用方向键查看其状态"></canvas>
           <div class="sf-legend"><span>等待</span><span>邀请</span><span>自检</span><span>接单</span><span>异常</span></div>
-          <div id="sf-picked">点选一个位置，查看对应身份的最新决策状态。</div>
+          <div id="sf-picked">点选一格或按方向键和 Enter，查看对应身份的两轮决定。网格颜色表示最后一轮的状态。</div>
         </div>
         <div>
           <div class="sf-row"><strong>两轮独立决策</strong><small>01 → 02</small></div>
           <dl id="sf-detail"></dl>
-          <p>参与身份至少有一条有效决定。没有收到邀请时只做自检。协作组由实际接单关系连接而成，不含单人。</p>
+          <p id="sf-coverage">参与身份至少有一条有效决定。没有收到邀请时只做自检。协作组由实际接单关系连接而成，不含单人。</p>
           <div class="sf-row sf-foot"><a href="https://github.com/Luminousyyh/Sentifox/blob/cohort-feed/latest.json">进度数据 ↗</a><a href="https://github.com/Luminousyyh/Sentifox/blob/main/docs/COHORT.md">核验方法 ↗</a></div>
         </div>
       </div>
       <div id="sf-stamp"></div>
     </div>
+    <section id="evidence-run" hidden>
+      <div class="micro"><i></i> CHOICES　/　首轮选择</div>
+      <h2>谁更容易收到邀请？</h2>
+      <div class="ev-panel">
+        <div>
+          <p id="ev-summary"></p>
+          <p>每次都按相同的网络偏移量排列四位候选人。字母、位置和相对编号同时变化，无法据此单独判断哪一项导致差异。</p>
+        </div>
+        <div>
+          <div id="ev-tabs" role="group" aria-label="候选人分组"><button aria-pressed="true">全部</button><button aria-pressed="false">四人并列</button><button aria-pressed="false">唯一最优</button></div>
+          <div id="ev-bars"></div>
+          <div id="ev-note"></div>
+        </div>
+      </div>
+      <div id="ev-network" hidden>
+        <h2>邀请如何变成协作组？</h2>
+        <div class="ev-panel">
+          <div><p id="ev-inboxes"></p><p id="ev-reviews"></p></div>
+          <div><div class="sf-row"><h3>协作组规模</h3><small>按实际接单关系合并</small></div><div id="ev-groups"></div><div id="ev-sizes"></div></div>
+        </div>
+      </div>
+      <div id="ev-log">
+        <div class="sf-row"><div class="micro"><i></i> TRACE　/　两轮决策明细</div><a class="ev-download" href="evidence/decisions.csv.gz" download>下载 CSV.GZ ↓</a></div>
+        <h2>沿着一条邀请追下去</h2>
+        <p>查看每条决定的时间、接单人和验算结果。时间轴按秒排列，同一秒内按请求编号排序。回看以 90 倍速显示各时刻最近一条记录，也可以用方向键逐条检查。</p>
+        <div class="sf-row ev-load"><button id="ev-load">载入完整记录</button><span id="ev-message" role="status"></span></div>
+        <div id="ev-browser" hidden>
+          <div class="ev-strip">
+            <div class="sf-row"><span id="ev-time"></span><span id="ev-count"></span></div>
+            <div class="ev-spark"><svg id="ev-chart" viewBox="0 0 820 110" preserveAspectRatio="none" aria-label="每个等长时间段内处理的请求数，橙色为邀请，绿色为复核"></svg><div id="ev-pin"></div></div>
+            <div class="ev-controls">
+              <button id="ev-play" title="按实际时间的 90 倍速浏览，每次显示当前时刻最近一条决定">回看</button><button id="ev-prev" aria-label="上一条决策">←</button>
+              <input type="range" min="0" value="0" id="ev-range" aria-label="按记录顺序查看决策">
+              <button id="ev-next" aria-label="下一条决策">→</button><button id="ev-end">末条</button>
+            </div>
+            <div id="ev-action"></div>
+          </div>
+          <form id="ev-form">
+            <label for="ev-id">身份编号</label><input id="ev-id" type="number" inputmode="numeric" required min="0" max="99999" step="1" value="0">
+            <button>查看</button><button type="button" id="ev-chain">最大协作组</button><button type="button" id="ev-compare">答案分歧</button><button type="button" id="ev-error">查看异常</button>
+          </form>
+          <div class="ev-folder">
+            <div class="sf-row"><strong id="ev-owner"></strong><span id="ev-members"></span></div>
+            <div id="ev-files"></div>
+            <div id="ev-steps"></div>
+            <div id="ev-links"></div>
+          </div>
+          <small id="ev-hash"></small>
+        </div>
+      </div>
+    </section>
     <div id="method">
       <div class="micro"><i></i> HOW IT WORKS　/　原理与技术</div>
       <h2>从一份任务到一张协作网</h2>

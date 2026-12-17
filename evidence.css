@@ -1,0 +1,55 @@
+#evidence-run{border-top:1px solid var(--line);padding:36px 0}
+#evidence-run h2{font-size:clamp(26px,3vw,42px);letter-spacing:-.035em;margin:14px 0 22px}
+#evidence-run p{font-size:14px;max-width:760px}
+#evidence-run p+p{margin-top:9px}
+.ev-panel{display:grid;grid-template-columns:46% 48%;gap:6%;align-items:start;margin-bottom:30px}
+#ev-tabs,.ev-bar,.ev-controls,#ev-form,#ev-links{display:flex;align-items:center;gap:10px}
+#ev-tabs{margin-bottom:15px;flex-wrap:wrap}
+#evidence-run button,.ev-jump{font-size:13px;color:var(--rust);border:1px solid transparent;border-radius:6px}
+#evidence-run :is(#ev-tabs,.ev-controls,#ev-form) button,#ev-load{padding:5px 12px;border:1px solid var(--line);color:var(--ink)}
+#evidence-run button:hover,.ev-jump:hover{color:var(--rust);text-decoration:underline}
+#ev-tabs button[aria-pressed=true],#evidence-run #ev-load{background:var(--ink);color:white}
+.ev-bar{font:14px/2.2 var(--code)}
+.ev-bar span:first-child{white-space:pre;width:95px}
+.ev-bar span:last-child{width:73px;text-align:right}
+.ev-bar div{flex:1;background:var(--line);border-radius:3px}
+.ev-bar b{display:block;background:#197468;height:12px;border-radius:3px}
+#ev-note,#ev-message,#ev-hash,.ev-download,#ev-files,.ev-strip .sf-row,#ev-members,#ev-steps small{font:12px/1.7 var(--code);color:#596055}
+#ev-note{margin-top:12px;min-height:3.4em}
+#ev-log{padding-top:34px;border-top:1px solid var(--line)}
+.ev-download{color:var(--rust)}
+.ev-load{justify-content:start;margin:15px 0}
+#evidence-run #ev-load{padding:8px 18px}
+.ev-strip,.ev-folder{padding:22px 25px;background:#efeee5;border-radius:13px}
+.ev-strip{background:#f6f5ed;border:1px solid var(--line)}
+.ev-spark{position:relative;margin:20px 0 8px;height:110px;border-bottom:1px solid var(--line)}
+#ev-chart{display:block;width:100%;height:100%}
+#ev-pin{position:absolute;top:0;height:100%;border-left:2px solid var(--ink)}
+.ev-controls{gap:8px}
+#ev-range{min-width:20px}
+#ev-action{font:14px/1.8 var(--code);margin-top:14px}
+#ev-form{margin:23px 0 13px;flex-wrap:wrap;font-size:14px}
+#ev-id{width:92px;border-radius:6px;background:transparent;border:1px solid #afafa5;font:14px var(--code);padding:8px}
+#ev-owner{font:22px var(--code)}
+#ev-files,#ev-hash{display:block;overflow-wrap:anywhere;margin-top:10px}
+#ev-steps{margin:15px 0}
+#ev-steps div{font-size:14px;padding:8px 0;border-block-start:1px solid var(--line)}
+#ev-steps small{display:block;overflow-wrap:anywhere}
+#ev-links{flex-wrap:wrap;font-size:14px}
+#ev-links button{font-family:var(--code)}
+#ev-links span{width:100%;color:var(--muted);font-size:12px}
+#ev-links b,#ev-links button{font:500 13px var(--code);padding:7px 11px;border:1px solid #cccbbd;border-radius:20px;background:#fdfbf4}
+#ev-links b{color:white;background:#17665d;border-color:#17665d}
+#ev-links i{position:relative;border-radius:0;width:21px;height:1px;background:#767569}
+#ev-links i::before{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-right:1px solid #767569;border-top:1px solid #767569;transform:rotate(45deg)}
+@media(prefers-reduced-motion:no-preference){
+ #ev-links i::after{content:"";position:absolute;top:-2px;left:0;width:5px;height:5px;border-radius:50%;background:var(--rust);animation:ev-arrow 1.9s linear infinite}
+ @keyframes ev-arrow{from{transform:translateX(0)}to{transform:translateX(16px)}}
+}
+#ev-network{padding-top:26px;border-top:1px solid var(--line)}
+#ev-network h3{margin:0 0 9px;font-size:16px}
+#ev-groups .ev-bar span:last-child{width:85px}
+#ev-groups b{background:#dc6a37}
+#ev-sizes{color:var(--muted);font-size:12px;margin-top:12px}
+@media(max-width:780px){.ev-panel{display:block}#ev-tabs{margin-top:16px}.ev-strip,.ev-folder{padding:14px}.ev-controls{gap:4px}#evidence-run .ev-controls button{padding:5px 6px;font-size:12px}.ev-bar{font-size:12px}.ev-bar span:first-child{width:80px}.ev-bar span:last-child{width:54px}#ev-tabs{gap:5px}#evidence-run #ev-tabs button{padding:5px 8px}#ev-form{gap:6px}#ev-steps div{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){.ev-bar b{transition:width .3s ease}}

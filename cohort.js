@@ -62,10 +62,12 @@
   $('grid').onclick=e=>{
     const b=$('grid').getBoundingClientRect();
     select(Math.floor((e.clientY-b.top)/b.height*250)*400+Math.floor((e.clientX-b.left)/b.width*400));
+    if(picked!==null)document.dispatchEvent(new CustomEvent('sf-agent',{detail:picked}));
   };
   $('grid').onkeydown=e=>{
     const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-400,ArrowDown:400}[e.key];
     if(d){e.preventDefault();select((picked??0)+d);}
+    if(e.key==='Enter'&&picked!==null)document.dispatchEvent(new CustomEvent('sf-agent',{detail:picked}));
   };
   function setStatus(){
     if(!data)return;
@@ -92,7 +94,8 @@
     }
     ctx.putImageData(image,0,0);
     if(picked!==null)select(picked);
-    if(playing)pos=0;
+    if(s.status==='complete')pos=Math.max(0,s.recent.findIndex(([phase,a,b])=>phase===2&&a!==b));
+    else if(playing)pos=0;
     draw();
   }
   async function get(url,raw=false){
