@@ -10,11 +10,14 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="data.js"></script>
 <script defer src="lab.js"></script>
+<link rel="stylesheet" href="field.css?v=1">
+<script defer src="results.js?v=1"></script>
+<script defer src="field.js?v=1"></script>
 </head>
 <body>
 <header class="shell">
   <a class="brand" href="#top"><img src="fox.svg" width="35" height="35" alt="">Sentifox</a>
-  <nav aria-label="主页导航"><a href="#replay">回放</a><a href="#compare">实验</a><a href="#start">安装</a></nav>
+  <nav aria-label="主页导航"><a href="#replay">回放</a><a href="#compare">实验</a><a href="#workplace">案例</a><a href="#start">安装</a></nav>
   <a class="repo" href="https://github.com/Luminousyyh/Sentifox"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.04c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.07-.67.07-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.69-1.46-2.44-.28-5-1.22-5-5.44 0-1.2.42-2.18 1.13-2.95-.12-.28-.49-1.4.1-2.91 0 0 .92-.3 3.03 1.13a10.55 10.55 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.23 2.63.11 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.56 5.16-5.01 5.43.39.34.74 1 .74 2.03v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub ↗</a>
 </header>
 <main id="top">
@@ -64,8 +67,31 @@
     </div>
     <a class="link" href="https://github.com/Luminousyyh/Sentifox/tree/main/docs/benchmarks/swarm-3">查看原始指标与实验条件 ↗</a>
   </div></section>
+  <section class="shell field-grid" id="workplace">
+    <div>
+      <div class="micro"><i></i> FIELD DATA &nbsp; / &nbsp; 02</div>
+      <h2>下周还会遇见<br>哪些同事？</h2>
+      <p>法国一间办公室，92 名参与者，9,827 条匿名接触记录。我们用前五个有记录的工作日为每人选出最多八名联系人，再检查后五天有多少接触落在名单里。</p>
+      <p>切换到「去重关系」，可以看到重复相遇对结果的影响。「任务回放」把实测接触作为模拟交接的条件。「十万基准」单独比较三个策略在合成网络中的表现。</p>
+      <a class="link" href="https://github.com/Luminousyyh/Sentifox/blob/main/docs/benchmarks/swarm-3/WORKPLACE.md">查看方法与原始结果 ↗</a>
+      <a class="link" href="https://sociopatterns.org/datasets/contacts-in-a-workplace/">SocioPatterns ↗</a>
+      <div class="note">数据来源　M. Génois et al., Network Science 3, 326 (2015).</div>
+    </div>
+    <div id="field-panel">
+      <div id="field-tabs" role="group" aria-label="案例指标">
+        <button>接触区间</button><button>去重关系</button><button>任务回放</button><button>十万基准</button>
+      </div>
+      <div class="field-head"><strong id="field-title"></strong><select id="field-select" aria-label="时间范围"></select></div>
+      <div aria-live="polite">
+        <div class="field-row"><span></span><small></small><b></b><div><i></i></div></div>
+        <div class="field-row"><span></span><small></small><b></b><div><i></i></div></div>
+        <div class="field-row"><span></span><small></small><b></b><div><i></i></div></div>
+      </div>
+      <p id="field-note"></p>
+    </div>
+  </section>
   <section class="shell start" id="start">
-    <div><div class="micro"><i></i> QUICK START &nbsp; / &nbsp; 02</div>
+    <div><div class="micro"><i></i> QUICK START &nbsp; / &nbsp; 03</div>
     <h2>在你的电脑上<br>再跑一次。</h2>
     <p>建议在 Python 3.12 虚拟环境里安装。默认离线运行，无需密钥。也可打开本地工作台，检查个体记忆与团队变化。</p>
     <a class="link" href="https://github.com/Luminousyyh/Sentifox#readme">使用说明 ↗</a></div>

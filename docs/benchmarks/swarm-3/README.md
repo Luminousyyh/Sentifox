@@ -2,6 +2,8 @@
 
 [打开回放](https://luminousyyh.github.io/Sentifox/)  ·  [模拟器](../../../src/sentifox/simulation/swarm.py)  ·  [存档与实验编排](../../../src/sentifox/services/swarm.py)
 
+[新增十万规模三策略对照和办公室真实接触案例](WORKPLACE.md)提供 60 次基准、按时间隔离的联系人评估及 300 次任务回放。
+
 ## 在本地复现
 
 在仓库根目录使用 Python 3.12 虚拟环境。命令默认离线。

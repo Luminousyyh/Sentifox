@@ -156,6 +156,31 @@ class Society:
         return tasks[sel], candidate[sel], required[sel], price
 
     def step(self):
+        return self._advance(allow_introductions=True)
+
+    def step_on_contacts(self, neighbors):
+        """Run one local auction on an externally observed directed contact snapshot.
+
+        Supply an (agents, 8) integer matrix. Pad missing slots with the row's own
+        ID. A snapshot constrains this round only, including opinion updates.
+        Successful handoffs may change teams but cannot invent external edges.
+        """
+        if self.cfg.strategy != "local":
+            raise ValueError("contact snapshots require the local strategy")
+        snapshot = np.asarray(neighbors)
+        if snapshot.shape != (self.n, 8) or snapshot.dtype.kind not in "iu":
+            raise ValueError("expected an integer contact matrix of shape (agents, 8)")
+        if np.any(snapshot < 0) or np.any(snapshot >= self.n):
+            raise ValueError("contact index outside the agent roster")
+        contacts, graph = self.contacts, self.graph
+        try:
+            self.contacts = snapshot.astype(np.int32, copy=True)
+            self._graph()
+            return self._advance(allow_introductions=False)
+        finally:
+            self.contacts, self.graph = contacts, graph
+
+    def _advance(self, *, allow_introductions):
         if self.tick >= self.cfg.steps:
             raise StopIteration
         rng = np.random.default_rng([self.cfg.seed, self.tick, 3721])
@@ -213,12 +238,13 @@ class Society:
                 self.team[src] = lead
                 self.team[dst] = lead
                 # Introductions from successful partners create new long-range edges.
-                friend = self.contacts[src, 6]
-                valid = (friend != dst) & ~(self.contacts[dst] == friend[:, None]).any(axis=1)
-                self.contacts[dst[valid], 7] = friend[valid]
-                self.links += int(valid.sum())
-                if valid.any():
-                    self._graph()
+                if allow_introductions:
+                    friend = self.contacts[src, 6]
+                    valid = (friend != dst) & ~(self.contacts[dst] == friend[:, None]).any(axis=1)
+                    self.contacts[dst[valid], 7] = friend[valid]
+                    self.links += int(valid.sum())
+                    if valid.any():
+                        self._graph()
             elif self.cfg.strategy == "fixed":
                 self.team = self.fixed[:, 0].copy()
             records = np.column_stack(

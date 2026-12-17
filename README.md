@@ -6,6 +6,19 @@
   <p><img src="https://img.shields.io/badge/Swarm-3.0-e86028" alt="Swarm 3.0"> <img src="https://img.shields.io/badge/Python-3.10%20–%203.13-343a34" alt="Python 3.10 to 3.13"> <img src="https://img.shields.io/badge/License-MIT-4b785c" alt="MIT"></p>
 </div>
 
+## 下周还会遇见哪些同事
+
+[打开交互案例](https://luminousyyh.github.io/Sentifox/#workplace) · [完整方法与复现](docs/benchmarks/swarm-3/WORKPLACE.md) · [十万基准](docs/benchmarks/swarm-3/coordination-100k.json) · [办公室结果](docs/benchmarks/swarm-3/workplace.json)
+
+在 [SocioPatterns 办公室数据](https://sociopatterns.org/datasets/contacts-in-a-workplace/)中，92 位参与者共有 9,827 条匿名接触记录。按前五个观测日的累计接触时长为每人选择最多 8 名联系人，覆盖了后五个观测日 **62.49%** 的有向接触区间。对有向关系去重后，覆盖率为 **36.42%**。这两个指标分别衡量接触时长和不同关系的覆盖程度。
+
+| 实验 | 范围 | 观测结果 |
+|:--|:--|:--|
+| 合成基准 | 100,000 个状态 × 100 步，4 场景 × 3 策略 × 5 种子 | 任务完成率为本地协商 99.508%、固定团队 98.060%、独立 35.363% |
+| 接触约束回放 | 5 个测试日，3 种候选条件，各 100 个种子 | 仅本人完成 45.08%，只接受名单内当窗接触时为 60.36%，放开名单限制后为 68.12% |
+
+回放的联系人来自实测，任务和技能由模型生成。办公室记录没有提供真实工作结果。两组实验均为离线运行。接入自己的联系人矩阵可使用 [Society.step_on_contacts](src/sentifox/simulation/swarm.py)。
+
 ## 从一个任务到十万个智能体
 
 每个任务需要完成四个阶段。智能体在局部网络里比较自身与邻居的技能、信任和剩余能量，选择下一位执行者。成功交接会改变团队成员和联系人，闲置成员可以离队。把滑块移到[第 100 步](https://luminousyyh.github.io/Sentifox/#replay)，你可以看到累计交接、团队数和一次具体的任务转移。
