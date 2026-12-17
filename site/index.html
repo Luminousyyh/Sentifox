@@ -18,19 +18,80 @@
 <script defer src="history.js?v=2"></script>
 <link rel="stylesheet" href="team.css?v=1">
 <script defer src="team.js?v=2"></script>
+<link rel="stylesheet" href="cohort.css?v=1">
+<script defer src="cohort.js?v=1"></script>
 </head>
 <body>
 <header class="shell">
   <a class="brand" href="#top"><img src="fox.svg" width="35" height="35" alt="">SentiFox</a>
-  <nav aria-label="主页导航"><a href="#agents">模型协作</a><a href="#community">社区数据</a><a href="#replay">离线仿真</a><a href="#start">本地运行</a></nav>
+  <nav aria-label="主页导航"><a href="#run">十万实测</a><a href="#method">工作原理</a><a href="#community">社区数据</a><a href="#replay">离线仿真</a><a href="#start">本地运行</a></nav>
   <a class="repo" href="https://github.com/Luminousyyh/Sentifox"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.04c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.07-.67.07-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.69-1.46-2.44-.28-5-1.22-5-5.44 0-1.2.42-2.18 1.13-2.95-.12-.28-.49-1.4.1-2.91 0 0 .92-.3 3.03 1.13a10.55 10.55 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.23 2.63.11 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.56 5.16-5.01 5.43.39.34.74 1 .74 2.03v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub ↗</a>
 </header>
 <main id="top">
+  <section class="shell" id="cohort">
+    <div class="sf-hero">
+      <div class="sf-lead">
+        <div class="micro"><i></i> SENTIFOX　/　多智能体协作实验室</div>
+        <h1>十万个智能体，<br><span>如何选搭档？</span></h1>
+        <p>SentiFox 是开源的多智能体实验平台。你可以给智能体分配任务，限定它能联系谁，再观察邀请如何变成协作，结果能否经得起复核。</p>
+        <p>这次，我们让 DeepSeek 分两轮处理十万份不同的代码统计任务。每个身份独立选择同伴，用自己的收件箱接单。</p>
+        <div class="actions"><a class="primary" href="#run">查看实测 ↓</a><a href="#method">了解原理</a></div>
+      </div>
+      <div class="sf-card">
+        <div class="sf-row"><span class="sf-tag" id="sf-label">读取决策记录</span><span id="sf-when"></span></div>
+        <svg viewBox="0 0 520 270" id="sf-choice" role="img" aria-label="一份任务的实际候选人、邀请和复核结果"></svg>
+        <div id="sf-explain">从公开记录中读取最近的决定。</div>
+        <div class="sf-row sf-ctrl">
+          <button id="sf-prev" aria-label="上一条记录">←</button><button id="sf-next" aria-label="下一条记录">→</button>
+          <span id="sf-index"></span><button id="sf-play" aria-pressed="false">自动浏览</button>
+        </div>
+      </div>
+    </div>
+    <div id="run">
+      <div class="sf-row"><div class="micro"><i></i> DEEPSEEK FLASH　/　十万身份实验</div><button id="sf-refresh">刷新 ↻</button></div>
+      <div class="sf-progress"><span id="sf-status" role="status">读取进度</span><strong id="sf-requests"></strong></div>
+      <div class="sf-track"><b id="sf-fill"></b></div>
+      <div class="sf-counts">
+        <div>有效参与身份<strong id="sf-active">—</strong></div><div>已发邀请<strong id="sf-invites">—</strong></div>
+        <div>接受复核<strong id="sf-accept">—</strong></div><div>双方都算对<strong id="sf-verified">—</strong></div>
+        <div>协作组<strong id="sf-teams">—</strong></div>
+      </div>
+      <div class="sf-field">
+        <div>
+          <div class="sf-row"><strong>十万身份分布</strong><small>400 × 250</small></div>
+          <canvas id="sf-grid" width="400" height="250" tabindex="0" aria-label="每格一名智能体，点选或使用方向键查看其状态"></canvas>
+          <div class="sf-legend"><span>等待</span><span>邀请</span><span>自检</span><span>接单</span><span>异常</span></div>
+          <div id="sf-picked">点选一个位置，查看对应身份的最新决策状态。</div>
+        </div>
+        <div>
+          <div class="sf-row"><strong>两轮独立决策</strong><small>01 → 02</small></div>
+          <dl id="sf-detail"></dl>
+          <p>参与身份至少有一条有效决定。没有收到邀请时只做自检。协作组由实际接单关系连接而成，不含单人。</p>
+          <div class="sf-row sf-foot"><a href="https://github.com/Luminousyyh/Sentifox/blob/cohort-feed/latest.json">进度数据 ↗</a><a href="https://github.com/Luminousyyh/Sentifox/blob/main/docs/COHORT.md">核验方法 ↗</a></div>
+        </div>
+      </div>
+      <div id="sf-stamp"></div>
+    </div>
+    <div id="method">
+      <div class="micro"><i></i> HOW IT WORKS　/　原理与技术</div>
+      <h2>从一份任务到一张协作网</h2>
+      <div class="sf-process">
+        <article><small>01　Python AST</small><h3>把源码变成任务</h3><p>遍历 SentiFox 的 Python 语法树，分别统计同步和异步函数。每个身份分到四个不同模块，看到模块代号和两项小计，负责算出总数。</p></article>
+        <article><small>02　DeepSeek API</small><h3>让模型选搭档</h3><p>程序只给出四位候选人。模型根据模块重合情况选一人发邀请。第二轮，每人从真实收件箱里选一份独立复核，看不到对方的答案。</p></article>
+        <article><small>03　SQLite · 并查集</small><h3>核验答案和组队</h3><p>每次调用先登记，失败也占一个名额。程序对照源码计数核验两份答案，再沿已接单的边合并相连的成员。邀请本身不算组队成功。</p></article>
+      </div>
+      <details class="peer-about"><summary>这套系统还能研究什么？</summary>
+        <p>在线实验用 Python asyncio 分批调用模型。最高曾用 256 个并发请求，出现网络异常后降至 48 个。十万是不同身份的数量。候选关系由程序限定，接单选择来自模型。这项实验测量受限选择和简单加法，无法单独证明通用代码审查能力。</p>
+        <p>离线引擎可以调整技能、信任、记忆与能量，比较本地协商、固定团队和独立执行。Streamlit 工作台与命令行共用 Python 服务，支持舆情分析、讨论仿真和报告导出。页面展示的社区数据、离线基准和小规模试验各自独立。</p>
+        <div class="sf-links"><a href="#agents">60 人先导实验 ↓</a><a href="#community">社区历史 ↓</a><a href="#replay">离线实验 ↓</a><a href="#start">本地运行 ↓</a></div>
+      </details>
+    </div>
+  </section>
   <section id="agents" class="shell">
     <div class="team-head">
       <div class="team-lead">
-        <div class="micro"><i></i> DEEPSEEK FLASH　/　模型实测</div>
-        <h1>谁来接手<br><span>我的任务？</span></h1>
+        <div class="micro"><i></i> PILOT　/　60 个身份的先导实验</div>
+        <h2>谁来接手<br>我的任务？</h2>
         <p>每个智能体负责一个 Python 模块，独立计算函数总数，自选同伴复核。收到邀请后，它可以选择一个任务接手。程序再用源码语法树检查双方答案。</p>
         <div class="team-buttons"><button id="follow-feed">刷新状态 ↻</button><a id="save-feed" hidden download="sentifox-run.json">下载运行记录 ↓</a></div>
         <p id="source-health">正在读取运行记录…</p>

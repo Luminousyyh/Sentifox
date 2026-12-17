@@ -6,7 +6,13 @@
   <p><img src="https://img.shields.io/badge/Swarm-3.0-e86028" alt="Swarm 3.0"> <img src="https://img.shields.io/badge/Python-3.10%20–%203.13-343a34" alt="Python 3.10 to 3.13"> <img src="https://img.shields.io/badge/License-MIT-4b785c" alt="MIT"></p>
 </div>
 
-## 模型协作实测
+## 十万个身份如何选择复核同伴
+
+[十万身份实验](https://luminousyyh.github.io/Sentifox/#run) · [技术原理](https://luminousyyh.github.io/Sentifox/#method) · [实时记录](https://github.com/Luminousyyh/Sentifox/blob/cohort-feed/latest.json) · [核验方法](docs/COHORT.md)
+
+SentiFox 是一个开源的多智能体实验平台。用 Python 语法树生成十万份不同的四模块计数任务。第一轮每个身份调用 DeepSeek 在四名候选人中选一人，第二轮从实际收到的邀请中接单，或在无人邀请时自检。有效身份、已接受邀请、答案正确和协作组分别计数。总上限 20 万次模型请求，分批并发，失败不补发。主页只读公开记录。
+
+## 60 个身份的先导实验
 
 [查看运行面板](https://luminousyyh.github.io/Sentifox/#agents) · [决策记录](https://github.com/Luminousyyh/Sentifox/blob/agent-feed/latest.json) · [协议与复现方法](docs/PEERS.md)
 
