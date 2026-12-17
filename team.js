@@ -108,7 +108,7 @@
     if(data?.run!==s.run){follow=true;pinned=null;}
     data=s;
     const stale=inProgress(s.status)&&Date.now()/1000-s.updated>100;
-    const titles={waiting:'尚未开始',proposing:'正在邀请',reviewing:'正在复核',complete:'本次运行已结束',partial:'部分完成',stopped:'已停止'};
+    const titles={waiting:'尚未开始',proposing:'正在邀请',reviewing:'正在复核',complete:'本次运行已结束',partial:'已结束 · '+(s.attempts-s.valid)+' 条无效',stopped:'已停止'};
     status.classList.toggle('live',inProgress(s.status)&&!stale&&!local);
     status.textContent=stale?'更新超时':titles[s.status];
     text('source-health',s.updated? (local?'已保存快照 · ':'')+'运行 '+s.run+' · '+when(s.updated)+'　'+
@@ -130,7 +130,16 @@
     if(reading||document.hidden)return;
     reading=true;el('follow-feed').disabled=true;
     try{
-      await update(await read(feed+'?slot='+Math.floor(Date.now()/15000)),false);
+      // A raw CDN response can be older than the latest committed measurement.
+      const slot=Math.floor(Date.now()/15000);
+      const snapshot=await read(feed+'?slot='+slot);
+      update(snapshot,false);
+      if(inProgress(snapshot.status)||snapshot.status==='waiting') {
+        try{
+          const record=await read('https://api.github.com/repos/Luminousyyh/Sentifox/contents/latest.json?ref=agent-feed&slot='+Math.floor(slot/4));
+          if(record.encoding==='base64')update(JSON.parse(atob(record.content)),false);
+        }catch { /* Keep the validated raw snapshot when the public API is unavailable. */ }
+      }
     }catch {
       if(!data) {
         try{update(await read('run.json'),true);}
@@ -152,7 +161,7 @@
   document.addEventListener('visibilitychange',refresh);
   if(location.protocol==='file:'){status.textContent='请通过 HTTP 访问';graph([],null);}
   else {
-    read('run.json').then(s=>{if(!data)update(s,true);}).catch(()=>{});
+    read('run.json?v=675ad971527d').then(s=>{if(!data||s.updated>(data.updated||0))update(s,true);}).catch(()=>{});
     refresh();
   }
 })();
