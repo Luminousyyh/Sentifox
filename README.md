@@ -1,232 +1,84 @@
-# Sentifox 🦊
+<div align="center">
+  <img src="site/fox.svg" width="86" alt="Sentifox">
+  <h1>Sentifox</h1>
+  <p><b>十万个智能体如何找到伙伴？</b><br>在本地重放一次任务交接，或跟踪整个社会网络的变化。</p>
+  <p><a href="https://luminousyyh.github.io/Sentifox/"><strong>打开交互主页 ↗</strong></a>　·　<a href="#安装与启动">快速开始</a>　·　<a href="docs/benchmarks/swarm-3/">实验记录</a>　·　<a href="docs/console.md">工作台</a></p>
+  <p><img src="https://img.shields.io/badge/Swarm-3.0-e86028" alt="Swarm 3.0"> <img src="https://img.shields.io/badge/Python-3.10%20–%203.13-343a34" alt="Python 3.10 to 3.13"> <img src="https://img.shields.io/badge/License-MIT-4b785c" alt="MIT"></p>
+</div>
 
-**认知增强的多智能体舆情分析与传播仿真系统**
+## 从一个任务到十万个智能体
 
-Sentifox 是一个面向中文社交媒体的舆情分析平台，集成了情感分析、话题聚类、传播图谱可视化、RAG 智能问答，以及基于**多智能体时态图谱**的舆情传播仿真引擎。
+每个任务需要完成四个阶段。智能体在局部网络里比较自身与邻居的技能、信任和剩余能量，选择下一位执行者。成功交接会改变团队成员和联系人，闲置成员可以离队。把滑块移到[第 100 步](https://luminousyyh.github.io/Sentifox/#replay)，你可以看到累计交接、团队数和一次具体的任务转移。
 
-> 区别于传统的 SIR / Agent-based 传播模型，Sentifox 的仿真引擎让每个 Agent 具备独立的 **BDI 认知架构**（信念-欲望-意图）、**情绪系统**和**记忆机制**，在**时态图谱**上自主感知、决策与交互，使传播成为群体智能的涌现结果。
+| 十万规模 · 本地协商 | 结果 |
+|:--|--:|
+| 独立状态数 × 仿真步数 | 100,000 × 100 |
+| 技能互补场景平均任务完成率 | 99.646% |
+| 5 个种子的本机耗时中位数，含初始化、关闭存档 | 0.686 秒 |
+| 同组进程峰值内存最高值 | 184.5 MiB |
 
----
+这是合成任务上的数组仿真。每个个体有独立的状态和决策，模型调用仅发生在显式启用混合策略后。四场景对照中，模型代表组平均完成率为 **99.435%**，纯本地协商为 **99.489%**。现有数据未显示模型参与带来稳定增益。[复现实验与适用范围](docs/benchmarks/swarm-3/README.md)
 
-## ✨ 核心特性
+## 舆情与社会仿真
 
-### 1. 多源舆情采集
-- 支持微博、知乎、小红书、抖音、新闻、论坛等平台
-- 内置高保真模拟数据生成器（无需真实账号即可体验完整功能）
-- 预留真实爬虫接口，继承 `BaseCrawler` 即可接入新平台
+本地单用户舆情分析与多智能体传播仿真工作台。Python、Streamlit、SQLite，共享业务服务同时驱动 Web 和 CLI。
 
-### 2. 情感分析与话题聚类
-- 基于 HuggingFace Transformers 预训练中文情感模型
-- jieba 分词 + TF-IDF + KMeans 自动发现热点话题
-- 实时情感指数计算与异常检测
+默认离线运行：模拟帖子、明确标注的关键词规则情感分析、话题与网络分析、完整 BDI/情绪/记忆/讨论仿真，以及本地 HTML/JSON 报告。离线运行不下载模型、不调用 API；规则分析与模拟数据均不代表真实舆情测量。
 
-### 3. 传播图谱与关键节点识别
-- 交互式网络可视化（PyVis + 暗色主题）
-- PageRank、Betweenness Centrality、社区发现
-- KOL 识别与负面情绪放大器检测
+## 安装与启动
 
-### 4. 🔬 Sentifox 多智能体传播仿真（核心亮点）
+核心 CLI 支持 Python 3.10–3.13；新版 Web 控制台需要 Python 3.11 以上，建议使用 Python 3.12。建议使用虚拟环境：
 
-**四层架构：**
-
-| 层级 | 能力 | 说明 |
-|------|------|------|
-| **时态图谱层** | TemporalGraph | 关系随时间衰减、过期，作为 Agent 共享的"世界记忆" |
-| **人格 Agent 层** | PersonaAgent | 每个 Agent 有独立人格、MBTI、职业、平台特性、活跃时段 |
-| **认知层** | CognitiveAgent (BDI+情绪) | 信念-欲望-意图决策链、情绪状态（唤起/效价/支配）、语义记忆与情景记忆 |
-| **通信层** | AgentCommunication | 讨论线程、信息级联、回音室检测、情绪传染 |
-
-**仿真每步循环：**
-1. 干预措施注入（可选）
-2. Agent 环境感知（热点事件、社区情绪、近期关系）
-3. 独立决策（认知 Agent 走 BDI 决策链）
-4. 动作执行（转发/发帖/评论/点赞 → 修改时态图谱）
-5. 通信层处理（观察邻居行为 + 处理收件箱消息）
-6. 传播动力学（感染扩散 + 情绪传染）
-7. 环境演化（关系衰减、过期清理）
-8. 记录快照（SIR 状态、情绪分布、极化指数、回音室数量等）
-
-**可视化输出：**
-- Zep 风格动态认知图谱（vis.js）：时序播放、情绪多维编码、KPI 仪表盘、节点详情侧边栏
-- HTML 仿真报告（Chart.js）：SIR 曲线、极化/讨论趋势、情绪卡片、BDI 决策链、桥接节点
-
-### 5. RAG 智能问答
-- 基于 ChromaDB 向量检索 + LLM 生成
-- 支持平台过滤、情感过滤、自然语言查询
-
-### 6. 告警与报告
-- 负面情感占比阈值告警
-- 提及量突增检测
-- 自动导出 Word / HTML 格式报告
-
----
-
-## 📦 模型权重
-
-情感分析模型（`pytorch_model.bin`, ~33MB）未包含在代码仓库中。首次运行时会**自动下载**，或手动获取：
-
-| 方式 | 命令 |
-|------|------|
-| **自动下载** | 首次运行 `app.py` 或 `cli.py` 时自动下载到 `models/sentiment/` |
-| **手动下载** | 从 [Release 页面](https://github.com/Luminousyyh/sentifox/releases) 下载 `pytorch_model.bin`，放入 `models/sentiment/` |
-| **HuggingFace** | `python -c "from transformers import AutoModel; AutoModel.from_pretrained('uer/roberta-base-finetuned-jd-binary-chinese')"` |
-
-目录结构应为：
-```
-models/sentiment/
-├── config.json
-├── pytorch_model.bin    # <-- 33MB，需自行放置
-└── vocab.txt
+```powershell
+python -m venv .venv
+.venv/Scripts/python -m pip install -e ".[dev,web]"
+.venv/Scripts/python -m sentifox --help
+.venv/Scripts/python -m sentifox doctor
+.venv/Scripts/python -m sentifox demo --count 50 --steps 12 --seed 42 --data-dir .sentifox-demo
+.venv/Scripts/python -m streamlit run app.py
 ```
 
-## 🚀 快速开始
+macOS/Linux 使用 `.venv/bin/python` 替代 `.venv/Scripts/python`。仅需 CLI 时安装 `.[dev]` 或发布 wheel 的基础包；`web`、`ml`、`online`、`browser` 为可选依赖。`requirements.txt` 为完整安装入口，会安装大型可选依赖；离线演示不需要它。
 
-### 安装依赖
+兼容入口 `python cli.py ...` 和 `streamlit run app.py` 保留。标准入口为 `sentifox` 与 `python -m sentifox`。无参数 CLI 进入交互模式。
 
-```bash
-pip install -r requirements.txt
+## 界面
+
+深色控制台包含数据工作台、分析洞察、仿真实验室、报告中心。界面显示离线/在线模式、数据来源、实际参数及运行状态。仿真实验室提供参数、图谱与时间轴、Agent 认知详情、传播曲线与日志；运行任务跨页面重绘保持，重复启动被拒绝，取消在阶段/步边界生效。
+
+## 数据与复现
+
+- 数据默认存放在 `~/.sentifox`，可用 `SENTIFOX_DATA_DIR` 或 `--data-dir` 指定。
+- 每次运行有独立目录、清单、实际配置和产物；失败/取消结果不作为成功报告下载。
+- 模拟、真实和未知来源分别记录。旧数据需显式迁移；迁移先备份、校验、幂等执行，不删除源文件。
+- 旧 `simulate --seed <节点...>` 保留初始感染节点语义；该命令的随机种子使用 `--random-seed`。新 `demo --seed 42` 表示随机数种子。
+- 同版本、同离线输入与配置可比较数值轨迹。运行 ID、实际耗时和运行时间不属于复现数值；在线 LLM 输出及跨算法版本结果不保证一致。
+- 同步传播在步首状态上计算、步末提交，新感染节点下一步才传播。修正这一语义可能改变旧版曲线。
+
+## 在线与模型能力
+
+在线 RAG、向量同步和 AI 洞察需要 `online` 可选依赖、适配的模型端点及凭据。真实采集需要对应数据源可用凭据。离线时这些能力明确不可用，不生成伪造 AI 回答。显式在线失败不会替换为模拟数据成功。模型推理需要 `ml` 与用户主动准备的本地模型。
+
+本项目不随仓库提供 API Key、Cookie 或模型权重。真实服务联通与付费调用应单独验收；自动测试使用替身客户端，不证明真实服务可用。
+
+## 开发和验证
+
+```text
+python -m pip install -e ".[dev,web,browser]"
+python -m pip check
+python -m ruff check .
+python -m pytest -q -m "not online"
+python -m build
 ```
 
-> 首次运行时会自动下载情感分析模型（~500MB），请确保网络畅通。
+浏览器测试使用 Playwright 和本机 Chromium；CI 会准备浏览器。核心 CI 覆盖 Windows/Linux 与 Python 3.10/3.12/3.13，Web 测试使用 Python 3.12。CI 配置不等于远端已实际运行，实际验证结果见交付记录。
 
-### 启动 Web 界面
+共享配置/数据契约位于 `core`，算法位于 `analysis`/`simulation`，编排位于 `services`，外部存储/API/导出位于 `adapters`，展示位于 `interfaces`。架构约束由测试检查，入口导入不连接网络、不创建数据目录、不加载可选模型。
 
-```bash
-streamlit run app.py
-```
+参见 [协同实验](docs/benchmarks/swarm-3/README.md)、[仿真机制](docs/simulation.md) 和 [原始行为基线](docs/baseline.md)。
 
-浏览器将自动打开 `http://localhost:8501`
+## 能力边界
 
-### 一键运行完整流水线（CLI）
+仿真用于研究与演示。本轮正确性检查证明实现遵守已声明的状态转移及复现规则，并不构成真实舆情预测能力、真实数据校准或外部有效性验证。性能结果须以实际基准记录为准。
 
-```bash
-python cli.py pipeline --keywords "品牌,产品" --simulate-steps 48 --simulate-report
-```
-
-9 步流水线：数据采集 → 情感分析 → 话题聚类 → 向量同步 → 传播图谱 → RAG 洞察 → 生成报告 → **Sentifox 仿真** → **仿真报告**
-
----
-
-## 📁 项目结构
-
-```
-sentifox/
-├── app.py                          # Streamlit Web UI 主入口
-├── cli.py                          # 命令行工具（9步完整流水线）
-├── config.py                       # 全局配置（API Key 从环境变量读取）
-├── requirements.txt
-├── pyproject.toml
-├── README.md
-├── crawlers/                       # 数据采集
-│   ├── base.py                     # 爬虫基类与数据模型
-│   ├── mock_generator.py           # 模拟数据生成器
-│   └── manager.py                  # 多平台爬虫管理
-├── analysis/                       # 分析引擎
-│   ├── sentiment.py                # 情感分析（Transformers）
-│   ├── topic_clustering.py         # 话题聚类
-│   ├── trend_analysis.py           # 趋势分析
-│   └── insight_generator.py        # 洞察生成
-├── graph_analysis/                 # 图谱与仿真（核心）
-│   ├── sentifox_simulator.py       # ⭐ Sentifox 多智能体仿真引擎
-│   ├── temporal_graph.py           # 时态图谱
-│   ├── temporal_engine.py          # 时间引擎
-│   ├── persona_agent.py            # 人格 Agent
-│   ├── cognitive_agent.py          # 认知 Agent（BDI+情绪+记忆）
-│   ├── agent_communication.py      # Agent 通信层
-│   ├── platform_dynamics.py        # 平台动力学规则
-│   ├── interventions.py            # 干预机制
-│   ├── dynamic_graph_viz.py        # Zep 风格动态图谱 HTML 生成
-│   ├── graph_viz.py                # PyVis 网络可视化
-│   ├── graph_builder.py            # 图构建
-│   ├── influencer_detection.py     # KOL 识别
-│   └── simulation_report.py        # 仿真 HTML 报告生成
-├── rag/                            # RAG 问答
-│   ├── rag_engine.py
-│   └── document_processor.py
-├── visualization/                  # 图表组件
-│   └── charts.py
-├── reports/                        # 报告生成
-│   └── generator.py
-├── scheduler/                      # 定时任务
-│   └── tasks.py
-└── utils/                          # 工具
-    ├── database.py
-    └── stopwords.txt
-```
-
----
-
-## 🔧 配置说明
-
-在 `config.py` 中调整参数，或**通过环境变量注入敏感信息**：
-
-```bash
-export VOLCES_API_KEY="your-api-key"
-export WEIBO_COOKIE="your-weibo-cookie"
-export ZHIHU_COOKIE="your-zhihu-cookie"
-```
-
-| 参数 | 说明 | 默认值 |
-|------|------|--------|
-| `SENTIMENT_MODEL` | 情感分析模型路径 | `models/sentiment/` |
-| `TOPIC_CLUSTER_NUM` | 话题聚类数 | 5 |
-| `ALERT_CONFIG` | 告警阈值 | 负面 60%, 突增 3x |
-| `LLM_CONFIG` | LLM API 配置 | 火山引擎 Doubao |
-| `RAG_CONFIG` | 向量库配置 | ChromaDB |
-
----
-
-## 🧪 扩展开发
-
-### 接入真实爬虫
-
-继承 `crawlers.base.BaseCrawler`：
-
-```python
-from crawlers.base import BaseCrawler, Post, GraphEdge
-
-class MyCrawler(BaseCrawler):
-    def crawl(self, max_posts=100) -> List[Post]:
-        # 实现采集逻辑
-        pass
-
-    def extract_edges(self, posts: List[Post]) -> List[GraphEdge]:
-        # 提取传播关系
-        pass
-```
-
-### 自定义仿真干预
-
-```python
-from graph_analysis.interventions import Intervention
-
-class MyIntervention(Intervention):
-    def apply(self, graph, agents, step):
-        # 在指定步数对图谱/Agent 施加干预
-        for agent in agents.values():
-            agent.sentiment_tendency += 0.2
-        return {"affected": len(agents)}
-
-simulator.add_intervention(MyIntervention(name="正面引导", step=10))
-```
-
----
-
-## 🛠️ 技术栈
-
-- **Python 3.10+**
-- **Streamlit** — Web UI
-- **Transformers + PyTorch** — 情感分析
-- **scikit-learn** — 聚类
-- **NetworkX + PyVis + vis.js** — 图分析与可视化
-- **Plotly** — 交互式图表
-- **ChromaDB** — 向量检索
-- **python-docx** — Word 报告
-- **APScheduler** — 定时任务
-- **Rich** — CLI 美化
-
----
-
-## 📄 License
-
-[MIT](LICENSE)
+MIT License。

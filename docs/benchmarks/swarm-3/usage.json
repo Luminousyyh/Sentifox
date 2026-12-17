@@ -1,0 +1,1 @@
+{"model": "deepseek-flash", "totals": [64, 18362, 355], "stages": {"probe": [1, 179, 6], "delegates": [0, 0, 0], "cooperation": [3, 873, 16], "paired": [60, 17310, 333], "report": [0, 0, 0], "retry": [0, 0, 0]}, "statuses": {"ok": 64}}

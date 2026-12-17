@@ -1,0 +1,154 @@
+{
+  "Post": [
+    {
+      "name": "post_id",
+      "type": "<class 'str'>",
+      "default": null
+    },
+    {
+      "name": "platform",
+      "type": "<class 'str'>",
+      "default": null
+    },
+    {
+      "name": "content",
+      "type": "<class 'str'>",
+      "default": null
+    },
+    {
+      "name": "author",
+      "type": "<class 'str'>",
+      "default": ""
+    },
+    {
+      "name": "author_id",
+      "type": "<class 'str'>",
+      "default": ""
+    },
+    {
+      "name": "publish_time",
+      "type": "typing.Optional[datetime.datetime]",
+      "default": null
+    },
+    {
+      "name": "url",
+      "type": "<class 'str'>",
+      "default": ""
+    },
+    {
+      "name": "sentiment_label",
+      "type": "typing.Optional[str]",
+      "default": null
+    },
+    {
+      "name": "sentiment_score",
+      "type": "typing.Optional[float]",
+      "default": null
+    },
+    {
+      "name": "topic_id",
+      "type": "typing.Optional[int]",
+      "default": null
+    },
+    {
+      "name": "keywords",
+      "type": "typing.List[str]",
+      "default": []
+    },
+    {
+      "name": "likes",
+      "type": "<class 'int'>",
+      "default": 0
+    },
+    {
+      "name": "comments",
+      "type": "<class 'int'>",
+      "default": 0
+    },
+    {
+      "name": "reposts",
+      "type": "<class 'int'>",
+      "default": 0
+    },
+    {
+      "name": "extra",
+      "type": "typing.Dict[str, typing.Any]",
+      "default": {}
+    }
+  ],
+  "GraphEdge": [
+    {
+      "name": "source_id",
+      "type": "<class 'str'>",
+      "default": null
+    },
+    {
+      "name": "target_id",
+      "type": "<class 'str'>",
+      "default": null
+    },
+    {
+      "name": "relation_type",
+      "type": "<class 'str'>",
+      "default": null
+    },
+    {
+      "name": "timestamp",
+      "type": "typing.Optional[datetime.datetime]",
+      "default": null
+    },
+    {
+      "name": "weight",
+      "type": "<class 'float'>",
+      "default": 1.0
+    },
+    {
+      "name": "platform",
+      "type": "<class 'str'>",
+      "default": ""
+    }
+  ],
+  "SimulationResult": [
+    {
+      "name": "timeline",
+      "type": "typing.List[graph_analysis.sentifox_simulator.SimulationSnapshot]",
+      "default": null
+    },
+    {
+      "name": "agent_logs",
+      "type": "typing.Dict[str, typing.List[typing.Dict]]",
+      "default": null
+    },
+    {
+      "name": "events",
+      "type": "typing.List[typing.Dict]",
+      "default": null
+    },
+    {
+      "name": "final_graph_stats",
+      "type": "typing.Dict[str, typing.Any]",
+      "default": null
+    },
+    {
+      "name": "interventions_applied",
+      "type": "typing.List[typing.Dict]",
+      "default": null
+    }
+  ],
+  "post_to_db_columns": [
+    "post_id",
+    "platform",
+    "author",
+    "author_id",
+    "content",
+    "publish_time",
+    "url",
+    "sentiment_label",
+    "sentiment_score",
+    "topic_id",
+    "keywords",
+    "likes",
+    "comments",
+    "reposts"
+  ]
+}

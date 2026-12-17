@@ -1,0 +1,930 @@
+{
+  "command_order": [
+    "init",
+    "mock",
+    "crawl",
+    "status",
+    "overview",
+    "topics",
+    "graph",
+    "rag",
+    "insight",
+    "alert",
+    "report",
+    "sync-vectors",
+    "pipeline",
+    "test",
+    "simulate"
+  ],
+  "commands": {
+    "alert": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": 20,
+          "dest": "limit",
+          "flags": [
+            "--limit"
+          ],
+          "help": "显示条数",
+          "nargs": null,
+          "type": "int"
+        }
+      ]
+    },
+    "crawl": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": null,
+          "dest": "platforms",
+          "flags": [
+            "--platforms"
+          ],
+          "help": "平台列表",
+          "nargs": "+",
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": "",
+          "dest": "keywords",
+          "flags": [
+            "--keywords"
+          ],
+          "help": "关键词",
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": 50,
+          "dest": "count",
+          "flags": [
+            "--count"
+          ],
+          "help": "每平台数量",
+          "nargs": null,
+          "type": "int"
+        }
+      ]
+    },
+    "graph": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": [
+            "24h",
+            "3d",
+            "7d",
+            "30d",
+            "all"
+          ],
+          "default": "all",
+          "dest": "time_range",
+          "flags": [
+            "--time-range"
+          ],
+          "help": null,
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreTrueAction",
+          "choices": null,
+          "default": false,
+          "dest": "simulate",
+          "flags": [
+            "--simulate"
+          ],
+          "help": "运行传播模拟",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": [
+            "sir",
+            "agent"
+          ],
+          "default": "sir",
+          "dest": "model",
+          "flags": [
+            "--model"
+          ],
+          "help": "模拟模型",
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": 0.3,
+          "dest": "beta",
+          "flags": [
+            "--beta"
+          ],
+          "help": "SIR感染率",
+          "nargs": null,
+          "type": "float"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": 0.1,
+          "dest": "gamma",
+          "flags": [
+            "--gamma"
+          ],
+          "help": "SIR恢复率",
+          "nargs": null,
+          "type": "float"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": 50,
+          "dest": "steps",
+          "flags": [
+            "--steps"
+          ],
+          "help": "模拟步数",
+          "nargs": null,
+          "type": "int"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": "force_atlas2",
+          "dest": "layout",
+          "flags": [
+            "--layout"
+          ],
+          "help": "网络布局",
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": "",
+          "dest": "output",
+          "flags": [
+            "--output"
+          ],
+          "help": "输出HTML文件路径",
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreTrueAction",
+          "choices": null,
+          "default": false,
+          "dest": "open",
+          "flags": [
+            "--open"
+          ],
+          "help": "生成后自动打开浏览器",
+          "nargs": 0,
+          "type": null
+        }
+      ]
+    },
+    "init": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        }
+      ]
+    },
+    "insight": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": [
+            "24h",
+            "3d",
+            "7d",
+            "30d",
+            "all"
+          ],
+          "default": "all",
+          "dest": "time_range",
+          "flags": [
+            "--time-range"
+          ],
+          "help": null,
+          "nargs": null,
+          "type": "str"
+        }
+      ]
+    },
+    "mock": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": 200,
+          "dest": "count",
+          "flags": [
+            "--count"
+          ],
+          "help": "帖子数量",
+          "nargs": null,
+          "type": "int"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": "",
+          "dest": "keywords",
+          "flags": [
+            "--keywords"
+          ],
+          "help": "关键词，逗号分隔",
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": 5,
+          "dest": "clusters",
+          "flags": [
+            "--clusters"
+          ],
+          "help": "话题聚类数",
+          "nargs": null,
+          "type": "int"
+        },
+        {
+          "action": "_StoreTrueAction",
+          "choices": null,
+          "default": false,
+          "dest": "no_vectors",
+          "flags": [
+            "--no-vectors"
+          ],
+          "help": "跳过向量库同步",
+          "nargs": 0,
+          "type": null
+        }
+      ]
+    },
+    "overview": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": [
+            "24h",
+            "3d",
+            "7d",
+            "30d",
+            "all"
+          ],
+          "default": "7d",
+          "dest": "time_range",
+          "flags": [
+            "--time-range"
+          ],
+          "help": "时间范围",
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": null,
+          "dest": "platforms",
+          "flags": [
+            "--platforms"
+          ],
+          "help": "平台筛选",
+          "nargs": "+",
+          "type": null
+        },
+        {
+          "action": "_StoreTrueAction",
+          "choices": null,
+          "default": false,
+          "dest": "insight",
+          "flags": [
+            "--insight"
+          ],
+          "help": "生成AI洞察",
+          "nargs": 0,
+          "type": null
+        }
+      ]
+    },
+    "pipeline": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": "",
+          "dest": "keywords",
+          "flags": [
+            "--keywords"
+          ],
+          "help": "关键词",
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": null,
+          "dest": "platforms",
+          "flags": [
+            "--platforms"
+          ],
+          "help": "平台列表",
+          "nargs": "+",
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": 50,
+          "dest": "count",
+          "flags": [
+            "--count"
+          ],
+          "help": "每平台数量",
+          "nargs": null,
+          "type": "int"
+        },
+        {
+          "action": "_StoreTrueAction",
+          "choices": null,
+          "default": false,
+          "dest": "verbose",
+          "flags": [
+            "--verbose"
+          ],
+          "help": "详细输出",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": "",
+          "dest": "output_dir",
+          "flags": [
+            "--output-dir"
+          ],
+          "help": "输出目录（报告和图谱HTML）",
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreTrueAction",
+          "choices": null,
+          "default": false,
+          "dest": "open",
+          "flags": [
+            "--open"
+          ],
+          "help": "自动打开传播图谱",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": 48,
+          "dest": "simulate_steps",
+          "flags": [
+            "--simulate-steps"
+          ],
+          "help": "Sentifox 仿真步数（默认48，0=不仿真）",
+          "nargs": null,
+          "type": "int"
+        },
+        {
+          "action": "_StoreTrueAction",
+          "choices": null,
+          "default": false,
+          "dest": "no_simulate",
+          "flags": [
+            "--no-simulate"
+          ],
+          "help": "跳过 Sentifox 仿真",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreTrueAction",
+          "choices": null,
+          "default": true,
+          "dest": "simulate_report",
+          "flags": [
+            "--simulate-report"
+          ],
+          "help": "生成仿真 HTML 报告",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": 2000,
+          "dest": "max_posts",
+          "flags": [
+            "--max-posts"
+          ],
+          "help": "仿真时最大加载帖子数",
+          "nargs": null,
+          "type": "int"
+        }
+      ]
+    },
+    "rag": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": "",
+          "dest": "query",
+          "flags": [
+            "--query"
+          ],
+          "help": "问题（为空则进入交互模式）",
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": "",
+          "dest": "platform",
+          "flags": [
+            "--platform"
+          ],
+          "help": "过滤平台",
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": [
+            "",
+            "positive",
+            "negative",
+            "neutral"
+          ],
+          "default": "",
+          "dest": "sentiment",
+          "flags": [
+            "--sentiment"
+          ],
+          "help": "过滤情感",
+          "nargs": null,
+          "type": "str"
+        }
+      ]
+    },
+    "report": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": "舆情分析报告",
+          "dest": "title",
+          "flags": [
+            "--title"
+          ],
+          "help": "报告标题",
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": [
+            "24h",
+            "3d",
+            "7d",
+            "30d",
+            "all"
+          ],
+          "default": "all",
+          "dest": "time_range",
+          "flags": [
+            "--time-range"
+          ],
+          "help": null,
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": null,
+          "dest": "platforms",
+          "flags": [
+            "--platforms"
+          ],
+          "help": "平台筛选",
+          "nargs": "+",
+          "type": null
+        }
+      ]
+    },
+    "simulate": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreTrueAction",
+          "choices": null,
+          "default": false,
+          "dest": "from_data",
+          "flags": [
+            "--from-data"
+          ],
+          "help": "从当前数据库数据构建仿真",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": 48,
+          "dest": "steps",
+          "flags": [
+            "--steps"
+          ],
+          "help": "仿真步数（每步=1小时）",
+          "nargs": null,
+          "type": "int"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": [],
+          "dest": "seed",
+          "flags": [
+            "--seed"
+          ],
+          "help": "种子节点ID列表",
+          "nargs": "+",
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": 2000,
+          "dest": "max_posts",
+          "flags": [
+            "--max-posts"
+          ],
+          "help": "最大加载帖子数",
+          "nargs": null,
+          "type": "int"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": [],
+          "dest": "intervention",
+          "flags": [
+            "--intervention"
+          ],
+          "help": "干预措施（如 delete:user@step10）",
+          "nargs": "+",
+          "type": null
+        },
+        {
+          "action": "_StoreTrueAction",
+          "choices": null,
+          "default": false,
+          "dest": "compare_baseline",
+          "flags": [
+            "--compare-baseline"
+          ],
+          "help": "与无干预基准对比",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreTrueAction",
+          "choices": null,
+          "default": false,
+          "dest": "realtime",
+          "flags": [
+            "--realtime"
+          ],
+          "help": "CLI 实时展示仿真过程",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreTrueAction",
+          "choices": null,
+          "default": false,
+          "dest": "report",
+          "flags": [
+            "--report"
+          ],
+          "help": "生成 HTML 报告",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreTrueAction",
+          "choices": null,
+          "default": false,
+          "dest": "open",
+          "flags": [
+            "--open"
+          ],
+          "help": "仿真结束后自动打开报告",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": "",
+          "dest": "interview",
+          "flags": [
+            "--interview"
+          ],
+          "help": "采访指定 Agent",
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": "",
+          "dest": "query",
+          "flags": [
+            "--query"
+          ],
+          "help": "采访问题",
+          "nargs": null,
+          "type": "str"
+        }
+      ]
+    },
+    "status": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        }
+      ]
+    },
+    "sync-vectors": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        }
+      ]
+    },
+    "test": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        }
+      ]
+    },
+    "topics": {
+      "help": null,
+      "options": [
+        {
+          "action": "_HelpAction",
+          "choices": null,
+          "default": "==SUPPRESS==",
+          "dest": "help",
+          "flags": [
+            "-h",
+            "--help"
+          ],
+          "help": "show this help message and exit",
+          "nargs": 0,
+          "type": null
+        },
+        {
+          "action": "_StoreAction",
+          "choices": [
+            "24h",
+            "3d",
+            "7d",
+            "30d",
+            "all"
+          ],
+          "default": "all",
+          "dest": "time_range",
+          "flags": [
+            "--time-range"
+          ],
+          "help": null,
+          "nargs": null,
+          "type": "str"
+        },
+        {
+          "action": "_StoreAction",
+          "choices": null,
+          "default": 5,
+          "dest": "clusters",
+          "flags": [
+            "--clusters"
+          ],
+          "help": "聚类数",
+          "nargs": null,
+          "type": "int"
+        }
+      ]
+    }
+  },
+  "prog": "sentifox"
+}

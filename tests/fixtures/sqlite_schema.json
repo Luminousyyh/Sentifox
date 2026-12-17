@@ -1,0 +1,269 @@
+{
+  "objects": [
+    {
+      "type": "index",
+      "name": "idx_edges_source",
+      "sql": "CREATE INDEX idx_edges_source ON graph_edges(source_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_edges_target",
+      "sql": "CREATE INDEX idx_edges_target ON graph_edges(target_id)"
+    },
+    {
+      "type": "index",
+      "name": "idx_posts_platform",
+      "sql": "CREATE INDEX idx_posts_platform ON posts(platform)"
+    },
+    {
+      "type": "index",
+      "name": "idx_posts_sentiment",
+      "sql": "CREATE INDEX idx_posts_sentiment ON posts(sentiment_label)"
+    },
+    {
+      "type": "index",
+      "name": "idx_posts_time",
+      "sql": "CREATE INDEX idx_posts_time ON posts(publish_time)"
+    },
+    {
+      "type": "table",
+      "name": "alerts",
+      "sql": "CREATE TABLE alerts ( id INTEGER PRIMARY KEY AUTOINCREMENT, alert_type TEXT NOT NULL, severity TEXT NOT NULL, message TEXT NOT NULL, details TEXT, triggered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, resolved_at TIMESTAMP, is_resolved INTEGER DEFAULT 0 )"
+    },
+    {
+      "type": "table",
+      "name": "graph_edges",
+      "sql": "CREATE TABLE graph_edges ( id INTEGER PRIMARY KEY AUTOINCREMENT, source_id TEXT NOT NULL, target_id TEXT NOT NULL, relation_type TEXT NOT NULL, timestamp TIMESTAMP, weight REAL DEFAULT 1.0, platform TEXT, UNIQUE(source_id, target_id, relation_type) )"
+    },
+    {
+      "type": "table",
+      "name": "posts",
+      "sql": "CREATE TABLE posts ( id INTEGER PRIMARY KEY AUTOINCREMENT, post_id TEXT UNIQUE NOT NULL, platform TEXT NOT NULL, author TEXT, author_id TEXT, content TEXT NOT NULL, publish_time TIMESTAMP, url TEXT, sentiment_label TEXT, sentiment_score REAL, topic_id INTEGER, keywords TEXT, likes INTEGER DEFAULT 0, comments INTEGER DEFAULT 0, reposts INTEGER DEFAULT 0, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP )"
+    }
+  ],
+  "columns": {
+    "posts": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "name": "post_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "platform",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "author",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "author_id",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "content",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "publish_time",
+        "type": "TIMESTAMP",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "url",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "sentiment_label",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "sentiment_score",
+        "type": "REAL",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "topic_id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "keywords",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "likes",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "name": "comments",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "name": "reposts",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": "0",
+        "pk": 0
+      },
+      {
+        "name": "created_at",
+        "type": "TIMESTAMP",
+        "notnull": 0,
+        "default": "CURRENT_TIMESTAMP",
+        "pk": 0
+      }
+    ],
+    "graph_edges": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "name": "source_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "target_id",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "relation_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "timestamp",
+        "type": "TIMESTAMP",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "weight",
+        "type": "REAL",
+        "notnull": 0,
+        "default": "1.0",
+        "pk": 0
+      },
+      {
+        "name": "platform",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      }
+    ],
+    "alerts": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": null,
+        "pk": 1
+      },
+      {
+        "name": "alert_type",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "severity",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "message",
+        "type": "TEXT",
+        "notnull": 1,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "details",
+        "type": "TEXT",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "triggered_at",
+        "type": "TIMESTAMP",
+        "notnull": 0,
+        "default": "CURRENT_TIMESTAMP",
+        "pk": 0
+      },
+      {
+        "name": "resolved_at",
+        "type": "TIMESTAMP",
+        "notnull": 0,
+        "default": null,
+        "pk": 0
+      },
+      {
+        "name": "is_resolved",
+        "type": "INTEGER",
+        "notnull": 0,
+        "default": "0",
+        "pk": 0
+      }
+    ]
+  }
+}

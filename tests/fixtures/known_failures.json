@@ -1,0 +1,48 @@
+{
+  "captured_at": "pre-migration-2026-11-11",
+  "legacy_revision": "92bc2a5",
+  "failures": [
+    {
+      "id": "build-invalid-packages",
+      "command": "python -m build --wheel",
+      "result": "ERROR Backend subprocess exited when trying to invoke get_requires_for_build_wheel",
+      "detail": "ValueError: invalid pyproject.toml config: `tool.setuptools.packages` (packages = [\"\"] is not a valid setuptools schema value)."
+    },
+    {
+      "id": "no-module-entrypoint",
+      "command": "python -m sentifox --help",
+      "result": "No module named sentifox",
+      "detail": "Legacy tree has no sentifox package and no __main__, so module invocation cannot work."
+    },
+    {
+      "id": "console-script-shadowed",
+      "command": "installed console script sentifox = cli:main",
+      "result": "not runnable",
+      "detail": "Root cli.py is shadowed by the cli/ package (cli/__init__.py has no main); entry point target is not importable as cli:main."
+    },
+    {
+      "id": "cli-help-needs-rich",
+      "command": "python cli.py --help (no rich installed)",
+      "result": "NameError: name 'Text' is not defined",
+      "detail": "cli/ascii_fox.py annotates with rich.text.Text at module scope even though the import is guarded; help path therefore requires rich."
+    },
+    {
+      "id": "import-time-mkdir",
+      "command": "import config",
+      "result": "creates data/ and reports/output/",
+      "detail": "config.py runs os.makedirs at import time, so read-only or installed-location imports fail."
+    },
+    {
+      "id": "hard-model-imports",
+      "command": "import analysis.sentiment / rag.vector_store / utils.llm_client",
+      "result": "ModuleNotFoundError for torch, transformers, chromadb, openai in a base install",
+      "detail": "These are module-level imports, making CLI help and package import heavy or impossible without optional heavy dependencies."
+    },
+    {
+      "id": "no-tests-ci",
+      "command": "n/a",
+      "result": "no tests, no CI",
+      "detail": "Legacy repository contains no automated tests or CI configuration; this baseline records contracts instead of asserting the old installation succeeds."
+    }
+  ]
+}

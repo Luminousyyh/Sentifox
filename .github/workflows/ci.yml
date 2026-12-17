@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    name: core (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12", "3.13"]
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install base and development tools
+        run: python -m pip install -e ".[dev]"
+      - name: Dependency consistency
+        run: python -m pip check
+      - name: Lint
+        run: python -m ruff check .
+      - name: Offline core and packaging tests
+        run: python -m pytest -q -m "not online and not browser and not web"
+      - name: Build distributables
+        run: python -m build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ matrix.os }}-${{ matrix.python }}
+          path: dist/*
+
+  web:
+    name: Web and browser (${{ matrix.os }}, Python 3.12)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Web and browser tools
+        run: python -m pip install -e ".[dev,web,browser]"
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Web, cancellation and browser checks
+        run: python -m pytest -q -m "not online"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: console-evidence-${{ matrix.os }}
+          path: .test-artifacts/screenshots/*
+          if-no-files-found: ignore

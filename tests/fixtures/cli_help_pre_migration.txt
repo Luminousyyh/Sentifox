@@ -1,0 +1,45 @@
+usage: sentifox [-h]
+                {init,mock,crawl,status,overview,topics,graph,rag,insight,alert,report,sync-vectors,pipeline,test,simulate} ...
+
+舆情分析系统 CLI
+
+positional arguments:
+  {init,mock,crawl,status,overview,topics,graph,rag,insight,alert,report,sync-vectors,pipeline,test,simulate}
+                        可用命令
+    init                初始化数据库
+    mock                生成模拟数据并处理
+    crawl               真实采集
+    status              查看平台状态
+    overview            概览统计
+    topics              话题分析
+    graph               传播图谱
+    rag                 RAG智能问答
+    insight             AI洞察
+    alert               告警列表
+    report              生成报告
+    sync-vectors        同步到向量库
+    pipeline            完整流水线
+    test                功能测试
+    simulate            Sentifox 多智能体传播仿真
+
+options:
+  -h, --help            show this help message and exit
+
+,
+示例:
+  sentifox init
+  sentifox mock --count 200 --keywords "品牌,产品"
+  sentifox crawl --platforms 微博 知乎 --count 30
+  sentifox status
+  sentifox overview --time-range 7d --insight
+  sentifox topics --clusters 5
+  sentifox graph --simulate --model sir --output graph.html --open
+  sentifox rag --query "最近负面舆情主要集中在哪些方面？"
+  sentifox insight
+  sentifox alert
+  sentifox report --title "周报"
+  sentifox pipeline --keywords "品牌" --count 50 --open --simulate-steps 48
+  sentifox pipeline --keywords "品牌" --count 50 --no-simulate
+  sentifox simulate --from-data --steps 48 --realtime --report
+  sentifox test
+        
