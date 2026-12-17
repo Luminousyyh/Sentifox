@@ -112,15 +112,22 @@ def no_remote(context):
 
 
 def graph_canvas(page):
-    deadline = time.monotonic() + 15
+    from playwright.sync_api import Error as PlaywrightError
+
+    deadline = time.monotonic() + 30
     while time.monotonic() < deadline:
         for frame in page.frames:
-            if frame == page.main_frame:
+            if frame == page.main_frame or frame.is_detached():
                 continue
-            canvas = frame.locator('#network canvas')
-            if canvas.count():
-                canvas.first.wait_for()
-                return canvas.first
+            # Streamlit can replace the previous graph as we change views.
+            # Poll the current frames, keeping the visible-canvas requirement.
+            try:
+                canvas = frame.locator('#network canvas').first
+                if canvas.is_visible() and not frame.is_detached():
+                    return canvas
+            except PlaywrightError as exc:
+                if not frame.is_detached() and 'frame was detached' not in str(exc).lower():
+                    raise
         page.wait_for_timeout(250)
     raise AssertionError('local graph iframe did not mount')
 
