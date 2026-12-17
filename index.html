@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sentifox 是开源的多智能体协同与社会仿真实验室。探索十万智能体的任务交接回放，对照四种协同策略，在本地复现实验。">
+<meta name="theme-color" content="#f8f6ee">
+<title>Sentifox — 十万智能体协同实验室</title>
+<link rel="icon" href="fox.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script>
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header class="shell">
+  <a class="brand" href="#top"><img src="fox.svg" width="35" height="35" alt="">Sentifox</a>
+  <nav aria-label="主页导航"><a href="#replay">回放</a><a href="#compare">实验</a><a href="#start">安装</a></nav>
+  <a class="repo" href="https://github.com/Luminousyyh/Sentifox"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.04c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.07-.67.07-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.69-1.46-2.44-.28-5-1.22-5-5.44 0-1.2.42-2.18 1.13-2.95-.12-.28-.49-1.4.1-2.91 0 0 .92-.3 3.03 1.13a10.55 10.55 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.23 2.63.11 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.56 5.16-5.01 5.43.39.34.74 1 .74 2.03v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub ↗</a>
+</header>
+<main id="top">
+  <section class="hero shell" id="replay">
+    <div class="intro">
+      <div class="micro"><i></i> SENTIFOX &nbsp; / &nbsp; V3.0 &nbsp; · &nbsp; OPEN SOURCE</div>
+      <h1>十万个智能体，<br>如何<span>自发协作？</span></h1>
+      <p>给每个智能体不同的技能、记忆和邻居。看它们如何交接任务、组成团队，再随环境变化重新分工。</p>
+      <div class="actions"><a class="primary" href="#start">本地运行 <b>↓</b></a><a href="#compare">对照实验 <b>↗</b></a></div>
+    </div>
+    <div class="drawing">
+      <canvas id="fox" width="600" height="500" aria-label="由橙色三角网组成的狐狸，连线亮度随回放中的交接事件变化"></canvas>
+      <div class="fig micro">FIG 01 &nbsp; / &nbsp; 协作网络示意</div>
+      <button id="motion" aria-pressed="false">暂停动效</button>
+    </div>
+    <div class="console">
+      <div class="controls">
+        <button id="play" aria-label="暂停回放">Ⅱ</button>
+        <label for="step">逐步回放 <output id="tick">001 / 100</output></label>
+        <input type="range" min="1" max="100" step="1" value="1" id="step">
+        <button id="reset" title="重新播放" aria-label="重新播放">↺</button>
+      </div>
+      <div class="facts">
+        <div><small>当前团队数</small><strong id="teams">—</strong></div>
+        <div><small>累计交接</small><strong id="hands">—</strong></div>
+        <div><small>完成任务</small><strong id="done">—</strong></div>
+        <div class="event"><small>成功交接抽样 · 任务 <span id="job"></span></small><strong id="edge">—</strong></div>
+      </div>
+    </div>
+    <p class="note">离线实测回放 · 技能互补 · 种子 42。数字取自全部 100 步记录。狐狸为示意图，右侧事件从每步记录的前 12 次尝试中抽取。</p>
+  </section>
+  <section id="compare"><div class="shell">
+    <div class="micro"><i></i> BENCHMARKS &nbsp; / &nbsp; 01</div>
+    <h2>谁把任务做完了？</h2>
+    <p>保持任务和随机种子一致，改变寻找搭档的方式。选择场景查看各组的平均完成率。</p>
+    <div class="compare">
+      <div class="menu" role="group" aria-label="场景">
+        <button data-key="skills" aria-pressed="true">技能互补</button><button data-key="allocation" aria-pressed="false">资源分配</button><button data-key="information" aria-pressed="false">信息差异</button><button data-key="outage" aria-pressed="false">节点掉线</button>
+      </div>
+      <div id="bars" aria-live="polite"></div>
+      <p class="note">每组 1,000 个智能体 × 30 步 × 5 个种子。混合组由少量代表调用 DeepSeek 选择策略。四个场景中，模型组未取得稳定增益。</p>
+    </div>
+    <div class="metrics">
+      <div><strong>100,000</strong><p>独立的仿真状态。每个智能体都有自己的技能、信任、记忆和能量。</p></div>
+      <div><strong id="rate">99.65%</strong><p>本地协商组在十万规模技能互补场景的平均任务完成率。</p></div>
+      <div><strong id="time">0.686 s</strong><p>同组 100 步本机耗时中位数，含状态初始化，关闭存档。共五个种子。</p></div>
+    </div>
+    <a class="link" href="https://github.com/Luminousyyh/Sentifox/tree/main/docs/benchmarks/swarm-3">查看原始指标与实验条件 ↗</a>
+  </div></section>
+  <section class="shell start" id="start">
+    <div><div class="micro"><i></i> QUICK START &nbsp; / &nbsp; 02</div>
+    <h2>在你的电脑上<br>再跑一次。</h2>
+    <p>建议在 Python 3.12 虚拟环境里安装。默认离线运行，无需密钥。也可打开本地工作台，检查个体记忆与团队变化。</p>
+    <a class="link" href="https://github.com/Luminousyyh/Sentifox#readme">使用说明 ↗</a></div>
+    <div class="term">
+      <div class="tabs" role="group" aria-label="运行方式"><button aria-pressed="true" id="cli">终端</button><button aria-pressed="false" id="web">工作台</button><button id="copy">复制命令</button></div>
+      <pre><code id="code"></code></pre>
+      <div class="micro">PYTHON 3.12 &nbsp;·&nbsp; OFFLINE</div>
+    </div>
+  </section>
+</main>
+<footer class="shell"><a class="brand" href="#top"><img src="fox.svg" width="29" height="29" alt="">Sentifox</a><span>MIT · <a href="https://luminousyyh.github.io/">Yuhao Yao ↗</a></span><a href="#top">回到顶部 ↑</a></footer>
+</body></html>
