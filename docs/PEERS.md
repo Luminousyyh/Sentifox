@@ -2,6 +2,14 @@
 
 [查看仪表盘](https://luminousyyh.github.io/Sentifox/#agents) · [当前公开记录](https://github.com/Luminousyyh/Sentifox/blob/agent-feed/latest.json) · [运行代码](../src/sentifox/services/peer_review.py)
 
+## 已运行的实验
+
+运行 [675ad971527d](../site/run.json) 采用 [6f40467](https://github.com/Luminousyyh/Sentifox/tree/6f404676075dcf6ca785c5922172e86bc00d427c) 的源码和路径顺序，选择前 60 个含函数的模块，最多三路并发。每个身份各请求两次。120 次请求取得 120 个不同的回执摘要，其中 119 次通过格式和候选对象校验。A09 没有收到邀请，其第二轮自检未通过响应校验，保留失败记录，未做重试。
+
+60 份邀请指向 48 位不同的复核者。每人最多接一份，因此 48 份接单和 12 份未接单。48 份双人复核的结果都与代码计数一致。按接受关系去重后有 35 对、56 个参与合作的身份和 21 个组，最大组 8 人。运行报告 15,657 个输入 token、1,080 个输出 token。没有把未接单或自检计为双人任务。
+
+本实验仅验证一次小规模模型协作，未覆盖十万次独立模型决策。运行的观察快照可查看[数据分支历史](https://github.com/Luminousyyh/Sentifox/commits/agent-feed/)。页面中的记录文件另存一份作为网络异常时的回退。
+
 ## 参与和接单
 
 每个智能体由独立编号、负责的 Python 模块、候选对象、已发送的决定和收到的邀请组成。模型为 DeepSeek Flash。每条决策实际请求一次模型，身份、局部输入和上下文独立，所有身份使用同一模型服务。调用按批并发进行，参与总数不代表同时在途的请求数。
