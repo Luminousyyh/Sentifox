@@ -137,7 +137,10 @@ def navigate(page, name):
     nav.evaluate("(e) => (e.closest('label') || e).click()")
     page.get_by_role('heading', name=name, exact=True).wait_for()
     page.get_by_test_id('stException').wait_for(state='detached')
-    assert page.get_by_test_id('stAlert').filter(has_text='工作区读取失败').count() == 0
+    # Keep the actual workspace error available in CI, including errors surfaced
+    # between two Streamlit reruns. A count alone hides the failing operation.
+    errors = page.get_by_test_id('stAlert').filter(has_text='工作区读取失败')
+    assert errors.count() == 0, errors.all_inner_texts()
 
 
 def screenshot(page, name):

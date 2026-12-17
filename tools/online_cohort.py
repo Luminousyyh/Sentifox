@@ -74,6 +74,11 @@ def prompt(jobs, a, prior, inbox, phase):
     elif inbox:
         options = sorted(inbox)
         memory = f" Invited {prior}." if prior is not None else ""
+        if a >= 138 and len(options)==1:
+            other = jobs[options[0]]
+            return (head + memory + f" One incoming request (A) for {other.modules}."
+                    f" Accept A. Compute {other.sync} + {other.asynchronous}."
+                    " Reply only A followed by the sum."), options
         question = memory + " Accept one related review."
     else:
         options = [a]
@@ -85,6 +90,9 @@ def prompt(jobs, a, prior, inbox, phase):
             question += f" {t.sync} + {t.asynchronous}"
     if phase == 1:
         question += f"\nCompute {owner.sync} + {owner.asynchronous}. Output only reviewer letter then numeric result."
+    elif a>=138:
+        letters = "ABCD"[:len(options)]
+        question += f"\nChoose one of {' or '.join(letters)}. Reply only its letter followed by the sum for that row."
     else:
         question += "\nOutput only chosen letter then result of its addition."
     return head + question, options

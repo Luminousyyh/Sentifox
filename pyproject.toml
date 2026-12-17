@@ -64,6 +64,9 @@ ml = [
     "torch>=2.1",
     "transformers>=4.35",
 ]
+cohort = [
+    "aiohttp>=3.13,<4",
+]
 online = [
     "openai>=1.0",
     "chromadb>=0.5",
