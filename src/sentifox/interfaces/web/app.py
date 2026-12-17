@@ -11,6 +11,9 @@ from sentifox.core.config import PLATFORMS
 from sentifox.core.contracts import RunConfig
 from sentifox.interfaces.visualization.console import bars, chart, graph_at, graph_html, posts_graph
 from sentifox.interfaces.web.runtime import get_controller
+# Finish loading pandas before the first Streamlit widget can trigger a rerun.
+# A rerun during the initial data table import can otherwise see a partial module.
+from sentifox.interfaces.web.swarm import dashboard as swarm_dashboard
 from sentifox.services.workspace_service import WorkspaceService
 
 PAGES = ['数据工作台', '分析洞察', '仿真实验室', '报告中心']
@@ -221,8 +224,7 @@ def insights() -> None:
 def lab() -> None:
     st.title('仿真实验室')
     if st.segmented_control("实验类型",["舆情传播","群体协同"],default="舆情传播",key="experiment_kind")=="群体协同":
-        from sentifox.interfaces.web.swarm import dashboard
-        dashboard()
+        swarm_dashboard()
         return
     st.caption('认知 Agent · 情绪与记忆 · 讨论传播 · 时序关系 · 干预实验')
     result = run_selector()
