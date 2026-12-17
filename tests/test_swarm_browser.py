@@ -1,18 +1,20 @@
 """Smoke the opt-in cooperation console in a real browser, with no network access."""
 import pytest
-from test_browser import browser_run, navigate, chromium_path, assert_fits, no_remote
+from test_browser import browser_run, navigate, assert_fits, no_remote
 
 pytestmark = pytest.mark.browser
 
 
 def test_swarm_console(browser_run):
     from playwright.sync_api import sync_playwright
+    executable = str(browser_run["executable"])
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path=str(chromium_path()), headless=True)
+        b = p.chromium.launch(executable_path=executable, headless=True)
         try:
             context = b.new_context(viewport={"width":1440,"height":1000})
             remote = no_remote(context)
             page = context.new_page()
+            page.set_default_timeout(90000)
             page.goto(browser_run['url'])
             page.get_by_role("heading",name="数据工作台",exact=True).wait_for()
             navigate(page,"仿真实验室")

@@ -84,4 +84,4 @@ def test_manifest_db_failure_is_failed_without_success_downloads(tmp_path, monke
     assert result.reports == {}
     assert result.artifacts == []
     assert not (Path(result.manifest.run_dir) / "report.html").exists()
-    assert json.loads((Path(result.manifest.run_dir) / "manifest.json").read_text())["status"] == "failed"
+    assert json.loads((Path(result.manifest.run_dir) / "manifest.json").read_text(encoding="utf-8"))["status"] == "failed"
