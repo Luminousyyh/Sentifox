@@ -1,14 +1,20 @@
 <div align="center">
   <img src="site/fox.svg" width="86" alt="Sentifox">
   <h1>SentiFox</h1>
-  <p><b>一个社区里，谁在回应谁？</b><br>从 159,316 个账号的真实互动记录开始，按月查看 Ask Ubuntu 的回答和评论。</p>
+  <p><b>谁会接受我的复核邀请？</b><br>独立调用 DeepSeek，观察智能体如何选择同伴、接手任务和交叉验证。</p>
   <p><a href="https://luminousyyh.github.io/Sentifox/"><strong>打开交互主页 ↗</strong></a>　·　<a href="#安装与启动">快速开始</a>　·　<a href="docs/benchmarks/swarm-3/">实验记录</a>　·　<a href="docs/console.md">工作台</a></p>
   <p><img src="https://img.shields.io/badge/Swarm-3.0-e86028" alt="Swarm 3.0"> <img src="https://img.shields.io/badge/Python-3.10%20–%203.13-343a34" alt="Python 3.10 to 3.13"> <img src="https://img.shields.io/badge/License-MIT-4b785c" alt="MIT"></p>
 </div>
 
-[![Ask Ubuntu 逐月互动记录及跨账号记录](site/askubuntu-preview.svg)](https://luminousyyh.github.io/Sentifox/#community)
+## 模型协作实测
+
+[查看运行面板](https://luminousyyh.github.io/Sentifox/#agents) · [决策记录](https://github.com/Luminousyyh/Sentifox/blob/agent-feed/latest.json) · [协议与复现方法](docs/PEERS.md)
+
+每个智能体分别调用模型，自选复核者，并在第二轮从收到的邀请中选择一份接单。仪表盘区分实际参与身份、有效决策、已接单关系和校验结果。模型运行规模以 API 回执记录为准。社区账号数和离线仿真规模不计入此项。
 
 ## 回看 Ask Ubuntu 的 87 个月
+
+[![Ask Ubuntu 逐月互动记录及跨账号记录](site/askubuntu-preview.svg)](https://luminousyyh.github.io/Sentifox/#community)
 
 [打开动态图谱](https://luminousyyh.github.io/Sentifox/#community) · [月度 CSV](site/askubuntu.csv) · [数据核验与复现](docs/ASKUBUNTU.md) · [Stanford SNAP](https://snap.stanford.edu/data/sx-askubuntu.html)
 

@@ -11,6 +11,7 @@ import httpx
 
 LIMITS = (200, 600000, 100000)
 STAGES = {
+    "peer_review": (136, 581638, 99645),
     "probe": (5, 10000, 2000),
     "delegates": (35, 90000, 15000),
     "cooperation": (60, 180000, 30000),
