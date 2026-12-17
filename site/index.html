@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Sentifox 是开源的多智能体协同与社会仿真实验室。探索十万智能体的任务交接回放，对照四种协同策略，在本地复现实验。">
-<meta name="theme-color" content="#f8f6ee">
-<title>Sentifox — 十万智能体协同实验室</title>
+<meta name="description" content="在 SentiFox 回看 Ask Ubuntu 159,316 个账号的 964,437 条真实互动记录，探索逐月关系图、全量活跃图、办公室案例和独立的协同实验。">
+<meta name="theme-color" content="#fdfcf8">
+<title>SentiFox — 真实社区互动图谱</title>
 <link rel="icon" href="fox.svg">
 <link rel="stylesheet" href="style.css">
 <script defer src="data.js"></script>
@@ -13,18 +13,85 @@
 <link rel="stylesheet" href="field.css?v=1">
 <script defer src="results.js?v=1"></script>
 <script defer src="field.js?v=1"></script>
+<link rel="stylesheet" href="history.css?v=2">
+<script defer src="atlas.js?v=2"></script>
+<script defer src="history.js?v=2"></script>
 </head>
 <body>
 <header class="shell">
-  <a class="brand" href="#top"><img src="fox.svg" width="35" height="35" alt="">Sentifox</a>
-  <nav aria-label="主页导航"><a href="#replay">回放</a><a href="#compare">实验</a><a href="#workplace">案例</a><a href="#start">安装</a></nav>
+  <a class="brand" href="#top"><img src="fox.svg" width="35" height="35" alt="">SentiFox</a>
+  <nav aria-label="主页导航"><a href="#community">社区图谱</a><a href="#workplace">办公室案例</a><a href="#replay">仿真实验</a><a href="#start">本地运行</a></nav>
   <a class="repo" href="https://github.com/Luminousyyh/Sentifox"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.04c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.07-.67.07-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.69-1.46-2.44-.28-5-1.22-5-5.44 0-1.2.42-2.18 1.13-2.95-.12-.28-.49-1.4.1-2.91 0 0 .92-.3 3.03 1.13a10.55 10.55 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.23 2.63.11 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.56 5.16-5.01 5.43.39.34.74 1 .74 2.03v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub ↗</a>
 </header>
 <main id="top">
+  <section id="community" class="shell">
+    <div class="atlas-head">
+      <div class="prologue">
+        <div class="micro"><i></i> ASK UBUNTU　/　历史数据回放</div>
+        <h1>159,316 个账号<span>谁在回应谁？</span></h1>
+        <p>沿着时间轴，回看 Ask Ubuntu 社区的回答和评论。点选关系图中的账号，看看它在哪些月份出现过、当月和多少个账号有过互动。</p>
+        <div class="sources"><a href="#evidence">查看数据 <span>↓</span></a><a href="https://snap.stanford.edu/data/sx-askubuntu.html">Stanford SNAP ↗</a></div>
+      </div>
+      <div class="atlas-stage" id="atlas-stage">
+        <div class="plot-header">
+          <div class="micro" id="plot-date"></div>
+          <div role="group" aria-label="图谱视图" class="layers">
+            <button id="network" aria-pressed="true">关系图</button>
+            <button id="population" aria-pressed="false">全体账号</button>
+          </div>
+        </div>
+        <div class="plot-body">
+          <canvas id="map" role="img" aria-label="按月显示真实互动关系"></canvas>
+          <div id="map-tip" hidden></div>
+        </div>
+        <div id="plot-key"></div>
+      </div>
+    </div>
+    <div class="account-record" id="account-record" hidden>
+      <div><strong id="account-title"></strong><button id="account-close" aria-label="关闭账号详情">×</button></div>
+      <p id="account-stats"></p>
+      <div id="account-track" role="group" aria-label="点选月份，橙色表示当月有记录"></div>
+    </div>
+    <div class="desk">
+      <div class="track-control">
+        <button id="timeline-play" aria-label="暂停历史回放">Ⅱ</button>
+        <div class="calendar"><button id="previous" aria-label="上一个月">‹</button><output for="history-range" id="period"></output><button id="next" aria-label="下一个月">›</button></div>
+        <div class="histogram"><div aria-hidden="true" id="month-bars"></div>
+          <input type="range" id="history-range" aria-label="历史月份" min="0" max="86" value="72">
+        </div>
+        <button id="speed" aria-label="切换回放速度">1×</button>
+      </div>
+      <div class="counters">
+        <div>本月活跃账号<strong id="active-users"></strong></div>
+        <div>本月互动记录<strong id="total-events"></strong></div>
+        <div>其中跨账号互动<strong id="cross-events"></strong></div>
+        <div>累计出现账号<strong id="seen-users"></strong></div>
+      </div>
+    </div>
+    <p class="note" id="chart-description"></p>
+    <div id="evidence">
+      <div>
+        <div class="micro"><i></i> DATA　/　01</div>
+        <h2>964,437 条记录，<br>多少发生在不同账号间？</h2>
+        <p>726,661 条记录连接不同账号。另有 237,776 条来自同一账号对自己内容的回答或评论。这些记录计入总量，关系图只画跨账号互动。</p>
+        <p>原始记录从 2009 年 1 月 8 日到 2016 年 3 月 6 日，按 UTC 自然月分组。首尾月份不完整。账号的首次出现以数据集内为准。</p>
+        <div class="sources"><a href="askubuntu.csv" download>下载月度 CSV ↓</a><a href="https://github.com/Luminousyyh/Sentifox/blob/main/docs/ASKUBUNTU.md">复现方法 ↗</a></div>
+      </div>
+      <div class="breakdown">
+        <div class="break-head"><span>当月互动类型</span><select id="month-pick" aria-label="查看指定月份"></select></div>
+        <div class="type-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="type-row"><i></i>回答问题<b></b><span></span></div>
+        <div class="type-row"><i></i>评论问题<b></b><span></span></div>
+        <div class="type-row"><i></i>评论回答<b></b><span></span></div>
+        <p id="new-users"></p>
+        <a href="#community" class="link">回到该月图谱 ↑</a>
+      </div>
+    </div>
+  </section>
   <section class="hero shell" id="replay">
     <div class="intro">
-      <div class="micro"><i></i> SENTIFOX &nbsp; / &nbsp; V3.0 &nbsp; · &nbsp; OPEN SOURCE</div>
-      <h1>十万个智能体，<br>如何<span>自发协作？</span></h1>
+      <div class="micro"><i></i> SIMULATION　/　02　·　合成任务</div>
+      <h2>十万个智能体，<br>如何<span>自发协作？</span></h2>
       <p>给每个智能体不同的技能、记忆和邻居。看它们如何交接任务、组成团队，再随环境变化重新分工。</p>
       <div class="actions"><a class="primary" href="#start">本地运行 <b>↓</b></a><a href="#compare">对照实验 <b>↗</b></a></div>
     </div>
@@ -50,7 +117,7 @@
     <p class="note">离线实测回放 · 技能互补 · 种子 42。数字取自全部 100 步记录。狐狸为示意图，右侧事件从每步记录的前 12 次尝试中抽取。</p>
   </section>
   <section id="compare"><div class="shell">
-    <div class="micro"><i></i> BENCHMARKS &nbsp; / &nbsp; 01</div>
+    <div class="micro"><i></i> BENCHMARKS　/　03</div>
     <h2>谁把任务做完了？</h2>
     <p>保持任务和随机种子一致，改变寻找搭档的方式。选择场景查看各组的平均完成率。</p>
     <div class="compare">
@@ -69,7 +136,7 @@
   </div></section>
   <section class="shell field-grid" id="workplace">
     <div>
-      <div class="micro"><i></i> FIELD DATA &nbsp; / &nbsp; 02</div>
+      <div class="micro"><i></i> FIELD DATA　/　04</div>
       <h2>下周还会遇见<br>哪些同事？</h2>
       <p>法国一间办公室，92 名参与者，9,827 条匿名接触记录。我们用前五个有记录的工作日为每人选出最多八名联系人，再检查后五天有多少接触落在名单里。</p>
       <p>切换到「去重关系」，可以看到重复相遇对结果的影响。「任务回放」把实测接触作为模拟交接的条件。「十万基准」单独比较三个策略在合成网络中的表现。</p>
@@ -91,7 +158,7 @@
     </div>
   </section>
   <section class="shell start" id="start">
-    <div><div class="micro"><i></i> QUICK START &nbsp; / &nbsp; 03</div>
+    <div><div class="micro"><i></i> QUICK START　/　05</div>
     <h2>在你的电脑上<br>再跑一次。</h2>
     <p>建议在 Python 3.12 虚拟环境里安装。默认离线运行，无需密钥。也可打开本地工作台，检查个体记忆与团队变化。</p>
     <a class="link" href="https://github.com/Luminousyyh/Sentifox#readme">使用说明 ↗</a></div>

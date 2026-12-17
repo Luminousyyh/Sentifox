@@ -1,10 +1,20 @@
 <div align="center">
   <img src="site/fox.svg" width="86" alt="Sentifox">
-  <h1>Sentifox</h1>
-  <p><b>十万个智能体如何找到伙伴？</b><br>在本地重放一次任务交接，或跟踪整个社会网络的变化。</p>
+  <h1>SentiFox</h1>
+  <p><b>一个社区里，谁在回应谁？</b><br>从 159,316 个账号的真实互动记录开始，按月查看 Ask Ubuntu 的回答和评论。</p>
   <p><a href="https://luminousyyh.github.io/Sentifox/"><strong>打开交互主页 ↗</strong></a>　·　<a href="#安装与启动">快速开始</a>　·　<a href="docs/benchmarks/swarm-3/">实验记录</a>　·　<a href="docs/console.md">工作台</a></p>
   <p><img src="https://img.shields.io/badge/Swarm-3.0-e86028" alt="Swarm 3.0"> <img src="https://img.shields.io/badge/Python-3.10%20–%203.13-343a34" alt="Python 3.10 to 3.13"> <img src="https://img.shields.io/badge/License-MIT-4b785c" alt="MIT"></p>
 </div>
+
+[![Ask Ubuntu 逐月互动记录及跨账号记录](site/askubuntu-preview.svg)](https://luminousyyh.github.io/Sentifox/#community)
+
+## 回看 Ask Ubuntu 的 87 个月
+
+[打开动态图谱](https://luminousyyh.github.io/Sentifox/#community) · [月度 CSV](site/askubuntu.csv) · [数据核验与复现](docs/ASKUBUNTU.md) · [Stanford SNAP](https://snap.stanford.edu/data/sx-askubuntu.html)
+
+点选关系图里的账号，查看它曾在哪些月份出现。切换到「全体账号」，每个位置都对应一个实际出现在数据中的账号。拖动时间轴，可以对照每月的活跃数、回答和两类评论。
+
+964,437 条历史记录中，726,661 条发生在不同账号之间。另有 237,776 条来自同一账号对自己内容的回答或评论。统计包含全部记录，关系图展示跨账号互动的样本。下面的办公室案例和合成智能体实验各自独立。
 
 ## 下周还会遇见哪些同事
 
