@@ -125,7 +125,8 @@ def verify(records,partial=False):
     reviewers = [-1]*N
     eligible = [0]*N
     changes = [0]*4
-    seen,agents = set(),set()
+    seen,agents,responded = set(),set(),set()
+    accepted_multi = 0
     accepted = good = selfchecks = both = hit = inp = out = 0
     choice = {k:[0]*4 for k in ['all','equal','unique','matched']}
     count = first = last = candidates = optimal = uniform_quarters = 0
@@ -145,6 +146,7 @@ def verify(records,partial=False):
             require(re.fullmatch('[0-9a-f]{24}',receipt) and receipt not in seen,'duplicate or bad receipt')
             require(0<=h<=i and 0<=o<=16,'token limits')
             seen.add(receipt)
+            responded.add(a)
             inp+=i
             out+=o
             hit+=h
@@ -186,6 +188,7 @@ def verify(records,partial=False):
             else:
                 require(target[b]==a and b in inbox[a], 'acceptance without actual invitation')
                 accepted+=1
+                accepted_multi+=int(len(inbox[a])>1)
                 good+=int(y==e==answers[b])
                 changes[2*int(answers[b]==e)+int(y==e)]+=1
                 reviewers[a]=b
@@ -198,6 +201,7 @@ def verify(records,partial=False):
     # this is the exact expected count of nonempty inboxes, times 256.
     random256=sum(256-3**d*4**(4-d) for d in eligible)
     return dict(count=count,states=dict(states),receipts=len(seen),usage=[inp,out,hit],active=len(agents),
+                responded=len(responded),accepted_multi=accepted_multi,
                 valid=valid,correct=correct,both=both,accepted=accepted,verified=good,selfchecks=selfchecks,
                 teams=sum(sizes.values()),largest=max(map(int,sizes),default=0),
                 members=sum(int(k)*v for k,v in sizes.items()),sizes=sizes,

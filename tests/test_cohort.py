@@ -60,6 +60,7 @@ def test_cohort_graph_and_public_counts():
     edges = nx.DiGraph()
     actors = set()
     receipts = set()
+    responded = set()
     checks = 0
     states = Counter()
     decisions = bytearray(b'0' * 100_000)
@@ -70,6 +71,7 @@ def test_cohort_graph_and_public_counts():
             assert int(row["id"]) == n == a + 100_000 * (phase-1)
             states[row["state"]] += 1
             if row["receipt"]:
+                responded.add(a)
                 assert row["receipt"] not in receipts
                 receipts.add(row["receipt"])
             else:
@@ -97,6 +99,8 @@ def test_cohort_graph_and_public_counts():
     assert states == audit["states"]
     assert len(receipts) == audit["receipts"] == snapshot["receipts"]
     assert len(actors) == snapshot["active"]
+    assert len(responded) == audit["responded"]
+    assert sum(received[j] > 1 for _,j in edges.edges) == audit["accepted_multi"]
     assert decisions.decode("ascii") == snapshot["grid"]
     assert checks == snapshot["selfchecks"]
     assert edges.number_of_edges() == audit["accepted"] == snapshot["accepted"]

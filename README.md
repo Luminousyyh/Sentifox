@@ -8,7 +8,19 @@
 
 ## 十万个身份如何选择复核同伴
 
-[十万身份实验](https://luminousyyh.github.io/Sentifox/#run) · [技术原理](https://luminousyyh.github.io/Sentifox/#method) · [实时记录](https://github.com/Luminousyyh/Sentifox/blob/cohort-feed/latest.json) · [核验方法](docs/COHORT.md)
+[十万身份实验](https://luminousyyh.github.io/Sentifox/#run) · [逐条追踪](https://luminousyyh.github.io/Sentifox/#ev-log) · [技术原理](https://luminousyyh.github.io/Sentifox/#method) · [核验方法](docs/COHORT.md)
+
+**两轮已结束。** 100,000 个身份均至少收到一次模型回执，99,999 个身份至少有一次有效决定，99,747 个身份两轮均有效。共发起 200,000 次请求，其中 199,746 次得到有效决定。73,256 次跨身份接单连接了 92,929 名成员，形成 20,049 个组，最大组有 33 人。
+
+| 复核情形 | 观察数 |
+| --- | ---: |
+| 从多份真实邀请中选一项接单 | 24,478 |
+| 只有一份邀请时接单 | 48,778 |
+| 双方都答对 | 73,245 |
+| 原答案错误、复核正确 | 9 |
+| 原答案正确、复核错误 | 2 |
+
+前两行按来信数分组，后三行对同一批接单按答案分组。[汇总 JSON](site/evidence/audit.json) · [20 万条脱敏记录，CSV.GZ](https://luminousyyh.github.io/Sentifox/evidence/decisions.csv.gz) · [离线核验脚本](tools/cohort_audit.py)
 
 SentiFox 是一个开源的多智能体实验平台。用 Python 语法树生成十万份不同的四模块计数任务。第一轮每个身份调用 DeepSeek 在四名候选人中选一人，第二轮从实际收到的邀请中接单，或在无人邀请时自检。有效身份、已接受邀请、答案正确和协作组分别计数。总上限 20 万次模型请求，分批并发，失败不补发。主页只读公开记录。
 
